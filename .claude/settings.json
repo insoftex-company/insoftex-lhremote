@@ -125,6 +125,7 @@
       "Bash(node --test*)",
       "Bash(npm test*)",
       "Bash(npx jest*)",
+      "Bash(npx --prefix /Users/mfliorko/orca/workspaces/* jest*)",
       "Bash(orca account list*)",
       "Bash(orca account select *)",
       "Bash(orca agent installed*)",
