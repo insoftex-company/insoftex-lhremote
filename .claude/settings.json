@@ -437,14 +437,17 @@
       "mcp__claude_ai_n8n__add_data_table_rows"
     ],
     "deny": [
+      "Bash(*.env *)",
+      "Bash(*.secrets*)",
+      "Bash(*credentials.json*)",
       "Bash(find * -delete*)",
       "Bash(find * -exec *)",
       "Bash(find * -execdir *)",
-      "Bash(find * -ok *)",
       "Bash(find * -fprint*)",
-      "Read(~/.secrets/**)",
+      "Bash(find * -ok *)",
       "Read(**/.env)",
-      "Read(**/.env.*)"
+      "Read(**/.env.*)",
+      "Read(~/.secrets/**)"
     ]
   }
 }
