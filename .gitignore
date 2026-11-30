@@ -243,3 +243,6 @@ $RECYCLE.BIN/
 
 # Built Visual Studio Code Extensions
 *.vsix
+
+# Graphify dated backups (graphify-out/YYYY-MM-DD/, written by graphify's export backup); only the current graph is kept in git
+graphify-out/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
