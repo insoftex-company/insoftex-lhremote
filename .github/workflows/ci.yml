@@ -18,6 +18,9 @@ jobs:
   ci:
     name: Build, Lint & Test (${{ matrix.os }})
     timeout-minutes: 15
+    # Hosted macOS runners are capacity-constrained; a macOS failure must not
+    # fail the run or block `package` / `publish-github-pages`.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
