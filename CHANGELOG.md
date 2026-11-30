@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- `scripts/deploy/lh-release-webhooks.ps1`: `-DryRun` never calls lhremote and needs `-SnapshotFile`; a real pause or resume needs the record of a live snapshot with known runner states; a recorded running account that is missing stops resume, and the record is marked resumed only when every runner runs again.
+
 ## [0.28.7] — 2026-11-30
 
 ### Campaign Runner commands
