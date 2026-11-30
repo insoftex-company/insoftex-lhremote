@@ -282,11 +282,12 @@ switch ($Phase) {
         $stop += [pscustomobject]@{ Account = $a; Was = $was; Now = $now }
         continue
       }
-      if (-not $DryRun -and $now -ne 'idle') { throw "account ${a}: runner was '$was' at the snapshot and now reads '$now'; take a new snapshot" }
+      # An instance that went offline since an idle snapshot runs nothing: left alone like an idle one.
+      if (-not $DryRun -and $now -notin 'idle', 'unavailable') { throw "account ${a}: runner was '$was' at the snapshot and now reads '$now'; take a new snapshot" }
       Log "  account ${a}: runner '$was' at the snapshot: left alone"
     }
     if ($DryRun) {
-      foreach ($r in $stop) { Log "  WOULD runner-stop account $($r.Account) (snapshot: $($r.Was), now: $($r.Now))$(if ($r.Was -eq 'unknown') { ' if it is running' })" }
+      foreach ($r in $stop) { Log "  WOULD runner-stop account $($r.Account) if it is running then (snapshot: $($r.Was); a dry run does not read the current runner state)" }
       break
     }
     # Recorded first: from here on the snapshot phase must not replace the record, even after a partial failure.
@@ -359,7 +360,9 @@ switch ($Phase) {
     foreach ($a in (Account-Ids $snap)) {
       if ($state.runners.$a -eq 'unavailable') { continue }
       $r = Get-Runner $snap $a
-      if ($r -eq 'idle') { Log "  account ${a}: runner idle" } else { Log "  RUNNER account ${a}: reads '$r', not idle"; $problems++ }
+      if ($r -eq 'idle') { Log "  account ${a}: runner idle" }
+      elseif ($r -eq 'unavailable') { Log "  NOTE account ${a}: instance offline now (runs nothing)" }
+      else { Log "  RUNNER account ${a}: reads '$r', not idle"; $problems++ }
     }
     foreach ($d in (Compare-Campaigns $state $all)) { Log "  CHANGED $($d.Key): '$($d.Was)' in the snapshot, '$($d.Now)' now"; $problems++ }
     foreach ($k in @(Target-Keys $state)) {
@@ -398,18 +401,25 @@ switch ($Phase) {
     $done = @($state.resumedAccounts | ? { $_ })
     $changes = @(Compare-Campaigns $state $all)
     foreach ($a in $wanted) {
+      $wrong = @($changes | ? { $_.Account -eq $a -and $_.Now -eq 'active' })
+      if ($DryRun) {
+        # Offline the current runner state is not known: the real run starts only a runner that reads idle then.
+        $will = @($state.campaigns | ? { $_.account -eq $a -and $_.state -eq 'active' } | % { $_.id }) -join ','
+        if ($wrong.Count) { foreach ($d in $wrong) { Log "  WOULD NOT START account ${a}: campaign $($d.Key) is active but was '$($d.Was)' in the record" }; $problems++ }
+        else { Log "  WOULD runner-start account $a only if its runner reads idle at resume time (current state unknown in a dry run; snapshot: campaigns; runs campaigns $will)" }
+        if ($First) { break }
+        continue
+      }
       $now = Get-Runner $snap $a
       if ($now -eq 'campaigns') {
         Log "  account ${a}: runner already running"
         if (-not $DryRun -and $a -notin $done) { $done += $a; Set-Field $state 'resumedAccounts' @($done); Save-State $state }
         continue
       }
-      $wrong = @($changes | ? { $_.Account -eq $a -and $_.Now -eq 'active' })
       if ($wrong.Count) {
         foreach ($d in $wrong) { Log "  NOT STARTED account ${a}: campaign $($d.Key) is active but was '$($d.Was)' in the snapshot" }
         $problems++; continue
       }
-      if ($DryRun -and $now -eq 'unknown') { Log "  account ${a}: current runner state unknown; cannot determine whether to restart"; continue }
       if ($now -ne 'idle') { Log "  NOT STARTED account ${a}: runner reads '$now'"; $problems++; continue }
       $will = @($state.campaigns | ? { $_.account -eq $a -and $_.state -eq 'active' } | % { $_.id }) -join ','
       if ($DryRun) { Log "  WOULD runner-start account $a (runs campaigns $will)" }
