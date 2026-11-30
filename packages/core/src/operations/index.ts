@@ -145,6 +145,17 @@ export {
   type PersonCustomFieldsOutput,
 } from "./campaign-flags.js";
 
+// Campaign Runner
+export {
+  runnerStatus,
+  runnerStop,
+  runnerStart,
+  type RunnerInput,
+  type RunnerStartInput,
+  type RunnerStatusOutput,
+  type RunnerChangeOutput,
+} from "./runner.js";
+
 // Diagnostics
 export { hello, type HelloOutput } from "./hello.js";
 

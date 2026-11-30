@@ -1,6 +1,6 @@
 {
   "name": "@insoftex/lhremote-core",
-  "version": "0.28.6",
+  "version": "0.28.7",
   "description": "Core library for LinkedHelper automation",
   "type": "module",
   "engines": {

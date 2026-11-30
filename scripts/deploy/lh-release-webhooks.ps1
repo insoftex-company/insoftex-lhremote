@@ -1,18 +1,25 @@
 <#
 .SYNOPSIS
-  Segments-release LinkedHelper steps on lhserver: pause, add the run entry/exit webhook blocks, verify, resume.
+  Segments-release LinkedHelper steps on lhserver: stop the Campaign Runners, add the run entry/exit webhook blocks, verify, restart.
 
 .DESCRIPTION
-  Phases (run in this order on the release evening, see the espocrm repo's
-  docs/features/CAMPAIGN_RUNS_LH_EVENING_STEPS.md):
-    snapshot  read-only: campaign-list + campaign-get for every account into -SnapshotOut
-    pause     records which campaigns are active ("was running") in -StateFile, then campaign-pause each of them
-    blocks    adds "Run exit (EspoCRM)" after the last step and "Run entry (EspoCRM)" moved to position 1,
-              to every target campaign (default: the was-running list in -StateFile; override with -Targets)
-    verify    every target: entry first, exit last, other steps in their old order, still paused;
-              every campaign of every account: paused or archived
-    resume    campaign-unpause the was-running campaigns (one with -First); -Wake uses campaign-resume --wake
-              instead, which starts the account's runner (runs EVERY active campaign of that account)
+  LinkedHelper is paused by stopping each sender account's Campaign Runner. This script NEVER pauses, unpauses, starts
+  or stops a campaign, and never adds blocks to a campaign that was not active in the snapshot (paused, stopped, draft
+  and archived campaigns stay as they are).
+
+  Phases, in this order (espocrm repo, docs/features/CAMPAIGN_RUNS_LH_EVENING_STEPS.md):
+    snapshot  read-only: the runner state of every account and every campaign's state and steps, into -StateFile (the
+              record the other phases compare with) and -SnapshotOut. Does not replace the record between pause and resume.
+    pause     runner-stop for each account whose runner was running in the snapshot
+    blocks    with the account's runner idle: adds "Run exit (EspoCRM)" after the last step and "Run entry (EspoCRM)"
+              moved to position 1, to every people campaign that was active in the snapshot (-Targets narrows the list)
+    verify    runners idle; every campaign's state equal to the snapshot; every target: entry first, exit last, other
+              steps in their old order, isValid true
+    resume    runner-start for each account whose runner was running in the snapshot: -First starts one account (-Account
+              names it), a second run without -First starts the rest. An account where a campaign is active that was not
+              active in the snapshot is not started.
+
+  Exit code 2: the phase ran but found problems (see the log).
 
   -DryRun prints what each phase would change and makes no write call. With -SnapshotFile it reads that file
   instead of LinkedHelper (no lhremote call at all).
@@ -22,14 +29,10 @@
   script re-launches itself in the console session through a one-shot scheduled task created with /IT /RU xuser
   ("run only when user is logged on"), waits, and prints that run's log. xuser must be logged on (RDP session).
 
-  Needs lhremote 0.28.6 or later (--cool-down 0: the webhook blocks use cool-down 0 like the existing ones;
-  0.28.5 rejects 0).
-
-  blocks and verify default to EVERY was-running campaign; give -Targets for the reviewed list when that is wider
-  than the campaigns that should get blocks. Organization and archived campaigns are skipped.
+  Needs lhremote 0.28.7 or later (runner-status, runner-stop, runner-start; --cool-down 0).
 
 .EXAMPLE
-  powershell -NoProfile -ExecutionPolicy Bypass -File lh-release-webhooks.ps1 -Phase blocks -DryRun -SnapshotFile snap.json -StateFile state.json
+  powershell -NoProfile -ExecutionPolicy Bypass -File lh-release-webhooks.ps1 -Phase blocks -DryRun -SnapshotFile snap.json
 #>
 [CmdletBinding()]
 param(
@@ -38,9 +41,9 @@ param(
   [string]$SnapshotFile,
   [string]$SnapshotOut,
   [string]$StateFile = (Join-Path $env:USERPROFILE 'lh-release\state.json'),
-  [string[]]$Targets,               # "account:campaign", e.g. 329925:146
-  [switch]$First,                   # resume: only the first campaign, then stop
-  [switch]$Wake,                    # resume: campaign-resume --wake instead of campaign-unpause
+  [string[]]$Targets,               # blocks, verify: "account:campaign", e.g. 329925:146
+  [switch]$First,                   # resume: only one account's runner, then stop
+  [string]$Account,                 # resume: only this account
   [string]$Cli = 'C:\Users\xuser\scripts\lhremote\dist\cli.js',
   [string]$EntryUrl = 'https://auto.insoftex.com/webhook/lh-entry',
   [string]$ExitUrl = 'https://auto.insoftex.com/webhook/lh-exit',
@@ -59,7 +62,8 @@ function Log($m) { $l = "$((Get-Date).ToUniversalTime().ToString('o')) $m"; Writ
 $session = [Diagnostics.Process]::GetCurrentProcess().SessionId
 $writes = -not $DryRun -and $Phase -in 'pause', 'blocks', 'resume'
 if ($writes -and $SnapshotFile) { throw "-SnapshotFile is for -DryRun and read phases only: write phases must read LinkedHelper" }
-if ($Targets -and $Phase -in 'snapshot', 'pause') { throw "-Targets does not apply to phase $Phase (it would act on every campaign)" }
+if ($Targets -and $Phase -notin 'blocks', 'verify') { throw "-Targets does not apply to phase $Phase (it acts on whole accounts)" }
+if (($First -or $Account) -and $Phase -ne 'resume') { throw "-First and -Account apply to phase resume only" }
 
 # ---- console-session re-launch -------------------------------------------------------------------------------
 if ($writes -and $session -eq 0 -and -not $InConsole) {
@@ -68,7 +72,7 @@ if ($writes -and $session -eq 0 -and -not $InConsole) {
   $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"", '-Phase', $Phase, '-StateFile', "`"$StateFile`"", '-Cli', "`"$Cli`"", '-InConsole', '-LogFile', "`"$child`"")
   if ($Targets) { $argList += @('-Targets', ($Targets -join ',')) }
   if ($First) { $argList += '-First' }
-  if ($Wake) { $argList += '-Wake' }
+  if ($Account) { $argList += @('-Account', $Account) }
   $argList += @('-EntryUrl', "`"$EntryUrl`"", '-ExitUrl', "`"$ExitUrl`"", '-EntryName', "`"$EntryName`"", '-ExitName', "`"$ExitName`"")
   $cmd = Join-Path (Split-Path $LogFile) "$task.cmd"
   [IO.File]::WriteAllText($cmd, "@echo off`r`npowershell $($argList -join ' ') > `"$child.out`" 2>&1`r`necho exit=%ERRORLEVEL% >> `"$child.out`"`r`n")
@@ -85,7 +89,8 @@ if ($writes -and $session -eq 0 -and -not $InConsole) {
   & schtasks /Delete /TN $task /F | Out-Null
   if (Test-Path $child) { Get-Content -Encoding utf8 $child | Write-Host }
   $code = (Select-String -Path "$child.out" -Pattern '^exit=(\d+)' -ErrorAction SilentlyContinue | Select -Last 1).Matches.Groups[1].Value
-  if ($code -ne '0') { Write-Error "console run did not finish cleanly (exit=$code); see $child and $child.out" }
+  # 2 = the phase ran and logged problems.
+  if ($code -notin '0', '2') { Write-Error "console run did not finish cleanly (exit=$code); see $child and $child.out" }
   exit [int]$code
 }
 
@@ -114,13 +119,71 @@ function Get-Snapshot {
   return ([pscustomobject]$snap | ConvertTo-Json -Depth 12 | ConvertFrom-Json)
 }
 function Campaigns($snap) { foreach ($p in $snap.accounts.PSObject.Properties) { foreach ($c in @($p.Value)) { [pscustomobject]@{ Account = $p.Name; C = $c } } } }
+function Account-Ids($snap) { @($snap.accounts.PSObject.Properties | % { $_.Name }) }
 function Key($a, $c) { "${a}:$c" }
+function Steps($c) { (@($c.actions) | ? { $_.name -notin $EntryName, $ExitName } | % { "$($_.id)" }) -join ',' }
 
+# The account's Campaign Runner. Offline (-SnapshotFile): what the file recorded, else 'unknown'.
+function Get-Runner($snap, [string]$a) {
+  if ($SnapshotFile) { $r = $snap.runners.$a; if ($r) { return $r } else { return 'unknown' } }
+  try { return (LH @('runner-status', '--account-id', $a)).runner }
+  catch {
+    # An account with no active campaign may have no running instance: nothing of it can run.
+    if (@($snap.accounts.$a | ? { $_.state -eq 'active' }).Count) { throw }
+    Log "  NOTE account ${a}: runner not readable and no active campaign: unavailable ($($_.Exception.Message))"
+    return 'unavailable'
+  }
+}
+
+# ---- the snapshot record -------------------------------------------------------------------------------------
 function Read-State { if (Test-Path $StateFile) { Get-Content -Raw -Encoding utf8 $StateFile | ConvertFrom-Json } }
+function Save-State($state) { [IO.File]::WriteAllText($StateFile, ($state | ConvertTo-Json -Depth 6), $utf8) }
+function Set-Field($o, $name, $value) { $o | Add-Member -NotePropertyName $name -NotePropertyValue $value -Force }
+
+function New-State($snap) {
+  $runners = [ordered]@{}
+  foreach ($a in (Account-Ids $snap)) { $runners[$a] = Get-Runner $snap $a }
+  $camps = @(Campaigns $snap | % { [ordered]@{ account = $_.Account; id = $_.C.id; name = $_.C.name; state = $_.C.state; targetKind = $_.C.targetKind; steps = (Steps $_.C) } })
+  return ([ordered]@{ takenAt = (Get-Date).ToUniversalTime().ToString('o'); runners = $runners; campaigns = $camps } | ConvertTo-Json -Depth 6 | ConvertFrom-Json)
+}
+
+# The record of the snapshot phase. A dry run may derive one from what it reads.
+function Need-State($snap) {
+  $state = Read-State
+  if ($state -and $state.campaigns) { return $state }
+  if ($DryRun) { Log "  (no ${StateFile}: record derived from this snapshot)"; return (New-State $snap) }
+  throw "no snapshot record in ${StateFile}: run -Phase snapshot first"
+}
+
+function Base-Campaign($state, $key) { $state.campaigns | ? { (Key $_.account $_.id) -eq $key } | Select -First 1 }
+function Live-Campaign($all, $key) { ($all | ? { (Key $_.Account $_.C.id) -eq $key } | Select -First 1).C }
+
+# Campaigns whose state differs from the record, including new and missing ones.
+function Compare-Campaigns($state, $all) {
+  $live = @{}; foreach ($x in $all) { $live[(Key $x.Account $x.C.id)] = $x.C.state }
+  $base = @{}; foreach ($b in $state.campaigns) { $base[(Key $b.account $b.id)] = $b.state }
+  foreach ($k in @(@($live.Keys) + @($base.Keys) | Sort-Object -Unique)) {
+    if ($live[$k] -ne $base[$k]) { [pscustomobject]@{ Key = $k; Account = ($k -split ':')[0]; Was = "$($base[$k])"; Now = "$($live[$k])" } }
+  }
+}
+
+# Campaigns that get blocks: people campaigns that were active in the snapshot. Everything else is left alone.
 function Target-Keys($state) {
-  if ($Targets) { return @($Targets | % { $_ -split ',' } | ? { $_ }) }
-  if ($state) { return @($state.wasRunning | % { Key $_.account $_.id }) }
-  throw "no targets: give -Targets or run -Phase pause first (writes $StateFile)"
+  $keys = if ($Targets) { @($Targets | % { $_ -split ',' } | ? { $_ }) } else { @($state.campaigns | ? { $_.state -eq 'active' } | % { Key $_.account $_.id }) }
+  foreach ($k in $keys) {
+    $b = Base-Campaign $state $k
+    if (-not $b) { Log "  SKIP ${k}: not in the snapshot" }
+    elseif ($b.state -ne 'active') { Log "  SKIP ${k}: $($b.state) in the snapshot; such campaigns are never changed" }
+    elseif ($b.targetKind -and $b.targetKind -ne 'people') { Log "  SKIP ${k}: not a people campaign ($($b.targetKind))" }
+    else { $k }
+  }
+}
+
+function Assert-RunnerIdle($snap, [string]$a) {
+  $r = Get-Runner $snap $a
+  if ($r -eq 'idle') { return }
+  if ($DryRun) { Log "  NOTE account ${a}: runner reads '$r'; the real run refuses unless it is idle"; return }
+  throw "account ${a}: runner reads '$r', not idle; run -Phase pause first"
 }
 
 function Webhook-Template($camp) {
@@ -133,52 +196,70 @@ function Webhook-Template($camp) {
   }
 }
 
+# ---- phases --------------------------------------------------------------------------------------------------
 Log "phase=$Phase dryRun=$DryRun session=$session snapshot=$(if ($SnapshotFile) { $SnapshotFile } else { 'live' })"
 $snap = Get-Snapshot
 $all = @(Campaigns $snap)
+$problems = 0
 
 switch ($Phase) {
   'snapshot' {
+    $old = Read-State
+    $inRelease = $old -and $old.pausedAt -and -not $old.resumedAt
+    $state = New-State $snap
+    Set-Field $snap 'runners' $state.runners
     $outPath = if ($SnapshotOut) { $SnapshotOut } else { Join-Path (Split-Path $StateFile) "snapshot-$((Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')).json" }
     [IO.File]::WriteAllText($outPath, ($snap | ConvertTo-Json -Depth 12), $utf8)
     foreach ($x in $all) { Log "  $($x.Account):$($x.C.id) [$($x.C.state)] steps=$(@($x.C.actions).Count) $($x.C.name)" }
+    foreach ($a in (Account-Ids $snap)) { Log "  account ${a}: runner $($state.runners.$a), active campaigns $(@($state.campaigns | ? { $_.account -eq $a -and $_.state -eq 'active' }).Count)" }
     Log "snapshot written: $outPath"
+    if (-not @($state.runners.PSObject.Properties | ? { $_.Value -eq 'campaigns' }).Count) { Log "  WARNING: no runner reads 'campaigns'; resume would start nothing" }
+    if ($DryRun) { Log "WOULD write the record $StateFile" }
+    elseif ($inRelease) { throw "$StateFile is the record of a pause that was not resumed (pausedAt $($old.pausedAt)); not replaced" }
+    else { Save-State $state; Log "record written: $StateFile" }
   }
   'pause' {
-    $running = @($all | ? { $_.C.state -eq 'active' -and -not $_.C.isArchived })
-    Log "active campaigns (was running): $($running.Count)"
-    $state = [ordered]@{ pausedAt = (Get-Date).ToUniversalTime().ToString('o'); wasRunning = @($running | % { [ordered]@{ account = $_.Account; id = $_.C.id; name = $_.C.name } }) }
+    $state = Need-State $snap
+    $stop = @()
+    # Every account is checked before the first runner is stopped.
+    foreach ($a in (Account-Ids $snap)) {
+      $was = "$($state.runners.$a)"
+      if (-not $was) { throw "account ${a} is not in the snapshot record; take a new snapshot" }
+      if ($was -eq 'unavailable') { Log "  account ${a}: no runner to stop (unavailable in the snapshot)"; continue }
+      if ($was -notin 'campaigns', 'idle', 'unknown') { throw "account ${a}: runner was '$was' at the snapshot; take a new snapshot when it reads campaigns or idle" }
+      $now = Get-Runner $snap $a
+      if ($was -eq 'idle') {
+        if ($now -notin 'idle', 'unknown') { throw "account ${a}: runner was idle at the snapshot and now reads '$now'; take a new snapshot" }
+        Log "  account ${a}: runner idle at the snapshot: left alone"
+        continue
+      }
+      $stop += [pscustomobject]@{ Account = $a; Was = $was; Now = $now }
+    }
     if ($DryRun) {
-      foreach ($x in $running) { Log "  WOULD pause $($x.Account):$($x.C.id) $($x.C.name)" }
-      Log "WOULD write $StateFile"
+      foreach ($r in $stop) { Log "  WOULD runner-stop account $($r.Account) (snapshot: $($r.Was), now: $($r.Now))$(if ($r.Was -eq 'unknown') { ' if it is running' })" }
       break
     }
-    $old = Read-State
-    if ($old -and @($old.wasRunning).Count -gt 0) {
-      # Re-run after a partial failure: finish pausing the recorded campaigns, never change the resume list.
-      $recorded = @($old.wasRunning | % { Key $_.account $_.id })
-      $new = @($running | % { Key $_.Account $_.C.id } | ? { $_ -notin $recorded })
-      if ($new.Count) { throw "$StateFile does not list active campaign(s) $($new -join ', '); it is the resume list: check it before pausing again" }
-      Log "state kept: $StateFile"
-    } else {
-      [IO.File]::WriteAllText($StateFile, ($state | ConvertTo-Json -Depth 5), $utf8)
-      Log "state written: $StateFile"
+    # Recorded first: from here on the snapshot phase must not replace the record, even after a partial failure.
+    Set-Field $state 'pausedAt' ((Get-Date).ToUniversalTime().ToString('o'))
+    $state.PSObject.Properties.Remove('resumedAt')
+    Save-State $state
+    foreach ($r in $stop) {
+      $res = LH @('runner-stop', '--account-id', $r.Account) -Write
+      if ($res.runner -ne 'idle') { throw "account $($r.Account): runner reads '$($res.runner)' after runner-stop" }
+      Log "  account $($r.Account): runner stopped (was $($res.previous))"
     }
-    foreach ($x in $running) {
-      $r = LH @('campaign-pause', "$($x.C.id)", '--account-id', $x.Account) -Write
-      Log "  paused $($x.Account):$($x.C.id) isPaused=$($r.isPaused) $($x.C.name)"
-    }
+    foreach ($d in (Compare-Campaigns $state @(Campaigns (Get-Snapshot)))) { Log "  CHANGED since the snapshot $($d.Key): '$($d.Was)' -> '$($d.Now)'"; $problems++ }
   }
   'blocks' {
-    $keys = Target-Keys (Read-State)
+    $state = Need-State $snap
+    # Target-Keys also logs what it skips; keep only the keys.
+    $keys = @(Target-Keys $state)
+    # Every runner is checked before the first write.
+    foreach ($a in @($keys | % { ($_ -split ':')[0] } | Sort-Object -Unique)) { Assert-RunnerIdle $snap $a }
     foreach ($k in $keys) {
       $a, $id = $k -split ':'
-      $x = $all | ? { $_.Account -eq $a -and "$($_.C.id)" -eq $id } | Select -First 1
-      if (-not $x) { Log "  SKIP ${k}: not found in account $a"; continue }
-      $c = $x.C
-      if ($c.isArchived) { Log "  SKIP ${k}: archived"; continue }
-      if ($c.targetKind -and $c.targetKind -ne 'people') { Log "  SKIP ${k}: not a people campaign ($($c.targetKind))"; continue }
-      if (-not $c.isPaused) { if (-not $DryRun) { throw "campaign $k not paused ($($c.state)); run -Phase pause first" }; Log "  NOTE ${k}: not paused now ($($c.state)); the real run refuses until it is" }
+      $c = Live-Campaign $all $k
+      if (-not $c -or $c.state -ne 'active') { Log "  SKIP ${k}: '$($c.state)' now, active in the snapshot; not changed"; $problems++; continue }
       $t = Webhook-Template $c
       if (-not $t) { $t = $all | % { Webhook-Template $_.C } | ? { $_ } | Select -First 1; Log "  NOTE ${k}: no own webhook step; export settings copied from action $($t.from)" }
       if (-not $t -or $null -eq $t.coolDown -or -not $t.exportSettings) { throw "campaign ${k}: no webhook step with cool-down and export settings to copy; nothing added to it" }
@@ -188,9 +269,10 @@ switch ($Phase) {
       Log "  ${k} '$($c.name)' steps=$($names.Count) order=$before template=action $($t.from) coolDown=$($t.coolDown) maxResults=$($t.maxResults)"
       $set = { param($u) [ordered]@{ url = $u; convertMultiLine = $t.convertMultiLine; exportAsFlatObject = $t.exportAsFlatObject; exportSettings = $t.exportSettings } | ConvertTo-Json -Depth 10 -Compress | % { ConvertTo-ArgSafeJson $_ } }
       $common = @('--action-type', 'SendPersonToWebhook', '--cool-down', "$($t.coolDown)", '--max-results', "$($t.maxResults)", '--account-id', $a)
+      if (-not $DryRun) { Assert-RunnerIdle $snap $a }   # again: someone may have started it meanwhile
       if ($hasExit) { Log "    exit block already present: skip" }
       elseif ($DryRun) { Log "    WOULD add '$ExitName' -> $ExitUrl as last step (after $(@($c.actions)[-1].id))" }
-      else { $r = LH (@('campaign-add-action', $id, '--name', $ExitName, '--action-settings', (& $set $ExitUrl)) + $common) -Write; Log "    added exit action" }
+      else { LH (@('campaign-add-action', $id, '--name', $ExitName, '--action-settings', (& $set $ExitUrl)) + $common) -Write | Out-Null; Log "    added exit action" }
       if ($hasEntry) { Log "    entry block already present: skip" }
       elseif ($DryRun) { Log "    WOULD add '$EntryName' -> $EntryUrl and move it to position 1 (before $(@($c.actions)[0].id))" }
       else { LH (@('campaign-add-action', $id, '--name', $EntryName, '--action-settings', (& $set $EntryUrl)) + $common) -Write | Out-Null; Log "    added entry action" }
@@ -203,42 +285,65 @@ switch ($Phase) {
           LH @('campaign-reorder-actions', $id, '--action-ids', $order, '--account-id', $a) -Write | Out-Null
           Log "    order now $order"
         }
+        $after = (LH @('campaign-get', $id, '--account-id', $a)).state
+        if ($after -ne 'active') { throw "campaign $k reads '$after' after adding the blocks (was active); stopping here" }
       }
     }
   }
   'verify' {
-    $bad = 0
-    foreach ($x in $all) { if (-not $x.C.isPaused -and -not $x.C.isArchived) { Log "  NOT PAUSED $($x.Account):$($x.C.id) [$($x.C.state)] $($x.C.name)"; $bad++ } }
-    $keys = @(); try { $keys = Target-Keys (Read-State) } catch { Log "  (no targets: blocks not checked)" }
-    foreach ($k in $keys) {
-      $a, $id = $k -split ':'
-      $c = ($all | ? { $_.Account -eq $a -and "$($_.C.id)" -eq $id } | Select -First 1).C
-      if (-not $c) { Log "  MISSING $k"; $bad++; continue }
-      if ($c.isArchived -or ($c.targetKind -and $c.targetKind -ne 'people')) { Log "  SKIP ${k}: archived or not a people campaign (no blocks)"; continue }
-      $acts = @($c.actions)
-      $ok = $acts.Count -ge 3 -and $acts[0].name -eq $EntryName -and $acts[0].config.actionSettings.url -eq $EntryUrl -and $acts[-1].name -eq $ExitName -and $acts[-1].config.actionSettings.url -eq $ExitUrl
-      $mid = ($acts | Select -Skip 1 | Select -SkipLast 1 | % { $_.id }) -join ','
-      Log "  $(if ($ok) { 'OK  ' } else { 'FAIL' }) $k first='$($acts[0].name)' last='$($acts[-1].name)' middle=$mid coolDown=$($acts[0].config.coolDown)/$($acts[-1].config.coolDown)"
-      if (-not $ok) { $bad++ }
+    $state = Need-State $snap
+    foreach ($a in (Account-Ids $snap)) {
+      if ($state.runners.$a -eq 'unavailable') { continue }
+      $r = Get-Runner $snap $a
+      if ($r -eq 'idle') { Log "  account ${a}: runner idle" } else { Log "  RUNNER account ${a}: reads '$r', not idle"; $problems++ }
     }
-    Log "verify: $bad problem(s)"
-    if ($bad) { exit 2 }
+    foreach ($d in (Compare-Campaigns $state $all)) { Log "  CHANGED $($d.Key): '$($d.Was)' in the snapshot, '$($d.Now)' now"; $problems++ }
+    foreach ($k in @(Target-Keys $state)) {
+      $c = Live-Campaign $all $k
+      if (-not $c) { Log "  MISSING $k"; $problems++; continue }
+      $acts = @($c.actions)
+      $blocks = $acts.Count -ge 3 -and $acts[0].name -eq $EntryName -and $acts[0].config.actionSettings.url -eq $EntryUrl -and $acts[-1].name -eq $ExitName -and $acts[-1].config.actionSettings.url -eq $ExitUrl
+      $middle = ($acts | Select -Skip 1 | Select -SkipLast 1 | % { "$($_.id)" }) -join ','
+      $same = $middle -eq (Base-Campaign $state $k).steps
+      $ok = $blocks -and $same -and $c.isValid -eq $true
+      Log "  $(if ($ok) { 'OK  ' } else { 'FAIL' }) $k blocks=$blocks oldStepsInOrder=$same isValid=$($c.isValid) first='$($acts[0].name)' last='$($acts[-1].name)' coolDown=$($acts[0].config.coolDown)/$($acts[-1].config.coolDown)"
+      if (-not $ok) { $problems++ }
+    }
+    Log "verify: $problems problem(s)"
   }
   'resume' {
-    $state = Read-State
-    if (-not $state) { throw "no ${StateFile}: nothing recorded as was-running" }
-    $list = @($state.wasRunning)
-    if ($Targets) { $tk = Target-Keys $null; $list = @($list | ? { (Key $_.account $_.id) -in $tk }) }
-    if ($First) { $list = @($list | Select -First 1) }
-    foreach ($w in $list) {
-      $cur = ($all | ? { $_.Account -eq "$($w.account)" -and $_.C.id -eq $w.id } | Select -First 1).C
-      $verb = if ($Wake) { 'campaign-resume --wake' } else { 'campaign-unpause' }
-      if (-not $cur -or $cur.isArchived) { Log "  SKIP $($w.account):$($w.id): missing or archived since pause"; continue }
-      if ($DryRun) { Log "  WOULD $verb $($w.account):$($w.id) (now $($cur.state)) $($w.name)"; continue }
-      $args2 = if ($Wake) { @('campaign-resume', "$($w.id)", '--wake', '--account-id', "$($w.account)") } else { @('campaign-unpause', "$($w.id)", '--account-id', "$($w.account)") }
-      $r = LH $args2 -Write
-      Log "  resumed $($w.account):$($w.id) isPaused=$($r.isPaused) $($w.name)"
+    $state = Need-State $snap
+    # Offline, a runner the snapshot did not record counts as running where the account had an active campaign.
+    $running = @(Account-Ids $snap | ? { $id = $_; $state.runners.$id -eq 'campaigns' -or ($DryRun -and $state.runners.$id -eq 'unknown' -and @($state.campaigns | ? { $_.account -eq $id -and $_.state -eq 'active' }).Count) })
+    if ($Account) {
+      if ($Account -notin $running) { throw "account ${Account}: its runner was not running in the snapshot; not started" }
+      $running = @($Account)
+    }
+    $changes = @(Compare-Campaigns $state $all)
+    foreach ($a in $running) {
+      $now = Get-Runner $snap $a
+      if ($now -eq 'campaigns') { Log "  account ${a}: runner already running"; continue }
+      $wrong = @($changes | ? { $_.Account -eq $a -and $_.Now -eq 'active' })
+      if ($wrong.Count) {
+        foreach ($d in $wrong) { Log "  NOT STARTED account ${a}: campaign $($d.Key) is active but was '$($d.Was)' in the snapshot" }
+        $problems++; continue
+      }
+      if ($now -notin 'idle', 'unknown') { Log "  NOT STARTED account ${a}: runner reads '$now'"; $problems++; continue }
+      $will = @($state.campaigns | ? { $_.account -eq $a -and $_.state -eq 'active' } | % { $_.id }) -join ','
+      if ($DryRun) { Log "  WOULD runner-start account $a (runs campaigns $will)" }
+      else {
+        $res = LH @('runner-start', '--wake', '--account-id', $a) -Write
+        if ($res.runner -ne 'campaigns') { throw "account ${a}: runner reads '$($res.runner)' after runner-start" }
+        Log "  account ${a}: runner started (runs campaigns $will)"
+      }
+      if ($First) { break }
+    }
+    if (-not $DryRun) {
+      $left = @(Account-Ids $snap | ? { $state.runners.$_ -eq 'campaigns' -and (Get-Runner $snap $_) -ne 'campaigns' })
+      if ($left.Count) { Log "  runners still to start: $($left -join ', ')" }
+      else { Set-Field $state 'resumedAt' ((Get-Date).ToUniversalTime().ToString('o')); Save-State $state; Log "  every runner that was running in the snapshot runs again" }
     }
   }
 }
+if ($problems) { Log "done with $problems problem(s)"; exit 2 }
 Log "done"

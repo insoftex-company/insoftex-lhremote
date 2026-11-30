@@ -37,6 +37,9 @@ describe("createProgram", () => {
     const commandNames = program.commands.map((c) => c.name());
 
     expect(commandNames).toContain("find-app");
+    expect(commandNames).toContain("runner-status");
+    expect(commandNames).toContain("runner-stop");
+    expect(commandNames).toContain("runner-start");
     expect(commandNames).toContain("launch-app");
     expect(commandNames).toContain("quit-app");
     expect(commandNames).toContain("list-accounts");
@@ -125,7 +128,7 @@ describe("createProgram", () => {
     expect(commandNames).toContain("campaign-list-organizations");
     expect(commandNames).toContain("import-organizations-from-urls");
     expect(commandNames).toContain("hello");
-    expect(commandNames).toHaveLength(90);
+    expect(commandNames).toHaveLength(93);
   });
 
   describe("--account-id", () => {

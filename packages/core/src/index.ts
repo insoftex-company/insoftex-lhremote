@@ -474,6 +474,14 @@ export {
   type CampaignStandByOutput,
   type PersonCustomFieldsInput,
   type PersonCustomFieldsOutput,
+  // Campaign Runner
+  runnerStatus,
+  runnerStop,
+  runnerStart,
+  type RunnerInput,
+  type RunnerStartInput,
+  type RunnerStatusOutput,
+  type RunnerChangeOutput,
   // Diagnostics
   hello,
   type HelloOutput,

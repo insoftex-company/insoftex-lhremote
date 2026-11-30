@@ -31,6 +31,9 @@ import {
   handleCampaignPutBack,
   handleCampaignResume,
   handleCampaignStandBy,
+  handleRunnerStart,
+  handleRunnerStatus,
+  handleRunnerStop,
   handlePersonCustomFields,
   handleCampaignReorderActions,
   handleCampaignRetry,
@@ -735,6 +738,37 @@ Examples:
     .option("--account-id <id>", "Account ID to select when multiple accounts exist", parsePositiveInt)
     .option("--json", "Output as JSON")
     .action(handleCampaignResume);
+
+  program
+    .command("runner-status")
+    .description("Read the state of one account's Campaign Runner (idle, campaigns, ...); changes nothing")
+    .option("--cdp-port <port>", "CDP debugging port (auto-discovered when omitted)", parsePositiveInt)
+    .option("--cdp-host <host>", "CDP host (default: 127.0.0.1)")
+    .option("--allow-remote", "SECURITY: allow non-loopback CDP connections (enables remote code execution on target)")
+    .option("--account-id <id>", "Account ID to select when multiple accounts exist", parsePositiveInt)
+    .option("--json", "Output as JSON")
+    .action(handleRunnerStatus);
+
+  program
+    .command("runner-stop")
+    .description("Stop one account's Campaign Runner and wait until it is idle; no campaign is changed")
+    .option("--cdp-port <port>", "CDP debugging port (auto-discovered when omitted)", parsePositiveInt)
+    .option("--cdp-host <host>", "CDP host (default: 127.0.0.1)")
+    .option("--allow-remote", "SECURITY: allow non-loopback CDP connections (enables remote code execution on target)")
+    .option("--account-id <id>", "Account ID to select when multiple accounts exist", parsePositiveInt)
+    .option("--json", "Output as JSON")
+    .action(handleRunnerStop);
+
+  program
+    .command("runner-start")
+    .description("WAKES EXECUTION: start one account's Campaign Runner, which runs EVERY active campaign of the account; needs --wake")
+    .option("--wake", "Confirm that the runner may start (runs every active campaign of the account)")
+    .option("--cdp-port <port>", "CDP debugging port (auto-discovered when omitted)", parsePositiveInt)
+    .option("--cdp-host <host>", "CDP host (default: 127.0.0.1)")
+    .option("--allow-remote", "SECURITY: allow non-loopback CDP connections (enables remote code execution on target)")
+    .option("--account-id <id>", "Account ID to select when multiple accounts exist", parsePositiveInt)
+    .option("--json", "Output as JSON")
+    .action(handleRunnerStart);
 
   program
     .command("campaign-stand-by")

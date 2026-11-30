@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.28.7] — 2026-11-30
+
+### Campaign Runner commands
+
+- New CLI commands `runner-status`, `runner-stop` and `runner-start` (needs `--wake`) read, stop and start one account's Campaign Runner without changing any campaign. `runner-stop` never starts the runner, also not to unstick it.
+- `scripts/deploy/lh-release-webhooks.ps1` pauses LinkedHelper by stopping each account's runner and never pauses, unpauses or resumes a campaign.
+- Synchronized all workspace package, MCP registry and Claude plugin metadata to 0.28.7.
+
 ## [0.28.6] — 2026-11-30
 
 ### `--cool-down 0` accepted

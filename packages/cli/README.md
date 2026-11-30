@@ -101,6 +101,9 @@ The table below is generated from [`packages/cli/src/program.ts`](src/program.ts
 | `campaign-pause` |
 | `campaign-unpause` |
 | `campaign-resume` |
+| `runner-status` |
+| `runner-stop` |
+| `runner-start` |
 | `campaign-stand-by` |
 | `person-custom-fields` |
 | `list-collections` |
