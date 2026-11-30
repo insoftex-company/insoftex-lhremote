@@ -29,7 +29,7 @@ MCP = the agent tool server; ADR = architecture decision record. A backlog item 
 | [LHR-021](LHR-021.md) | P2 | proposed | implementer | Fix counter parsing for other languages and abbreviated counts | none |
 | [LHR-022](LHR-022.md) | P3 | proposed | implementer | Work through the remaining ADR-011 follow-ups | none |
 | [LHR-023](LHR-023.md) | P3 | proposed | Mike | Decide whether Codex sandbox users may keep reading `~\.secrets` | none |
-| [LHR-024](LHR-024.md) | P1 | in-progress | Coordinator (lhremote) | Bring the repo into AI-workforce compliance (plan and record) | none |
+| [LHR-024](LHR-024.md) | P1 | review | Coordinator (lhremote) | Bring the repo into AI-workforce compliance (plan and record) | none |
 
 Policy: [README.md](README.md) · Template: [TEMPLATE.md](TEMPLATE.md)
 
