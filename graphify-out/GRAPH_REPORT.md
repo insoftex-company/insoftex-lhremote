@@ -1,558 +1,573 @@
-# Graph Report - .  (2026-07-10)
+# Graph Report - insoftex-lhremote  (2026-11-30)
 
 ## Corpus Check
-- 14 files · ~411,713 words
+- 895 files · ~741,499 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3385 nodes · 7654 edges · 309 communities (214 shown, 95 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 47 edges (avg confidence: 0.78)
-- Token cost: 95,860 input · 0 output
+- 4357 nodes · 12352 edges · 323 communities (239 shown, 84 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 386 edges (avg confidence: 0.78)
+- Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `464d1210`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- [[_COMMUNITY_resolveAccount  account-resolution|resolveAccount / account-resolution]]
-- [[_COMMUNITY_instance-context  withInstanceDatabase|instance-context / withInstanceDatabase]]
-- [[_COMMUNITY_helpers  mcpSuccess|helpers / mcpSuccess]]
-- [[_COMMUNITY_errors  instance|errors / instance]]
-- [[_COMMUNITY_ephemeral-action  executeEphemeralAction|ephemeral-action / executeEphemeralAction]]
-- [[_COMMUNITY_dom-automation  comment-on-post|dom-automation / comment-on-post]]
-- [[_COMMUNITY_Campaign CRUD Operations|Campaign CRUD Operations]]
-- [[_COMMUNITY_mock-server  createMockServer|mock-server / createMockServer]]
-- [[_COMMUNITY_account-id-forwarding  describeAccountIdForwarding|account-id-forwarding / describeAccountIdForwarding]]
-- [[_COMMUNITY_OperationRegistry  operation-registry|OperationRegistry / operation-registry]]
-- [[_COMMUNITY_Campaign Repository (DB Layer)|Campaign Repository (DB Layer)]]
-- [[_COMMUNITY_get-post-engagers  get-post|get-post-engagers / get-post]]
-- [[_COMMUNITY_devDependencies  package|devDependencies / package]]
-- [[_COMMUNITY_package  scripts|package / scripts]]
-- [[_COMMUNITY_delay  get-feed|delay / get-feed]]
-- [[_COMMUNITY_app-discovery  process-inspector|app-discovery / process-inspector]]
-- [[_COMMUNITY_e2e-helpers  globalSetup|e2e-helpers / globalSetup]]
-- [[_COMMUNITY_InstanceService  monitor-collecting-saga|InstanceService / monitor-collecting-saga]]
-- [[_COMMUNITY_instance-lifecycle  instance-lifecycle.test|instance-lifecycle / instance-lifecycle.test]]
-- [[_COMMUNITY_instance-context.test  instance-readiness|instance-context.test / instance-readiness]]
-- [[_COMMUNITY_gaussianDelay  dismiss-feed-post|gaussianDelay / dismiss-feed-post]]
-- [[_COMMUNITY_package  scripts|package / scripts]]
-- [[_COMMUNITY_query-messages.test  mockDb|query-messages.test / mockDb]]
-- [[_COMMUNITY_program  createProgram|program / createProgram]]
-- [[_COMMUNITY_Campaign ListExclude & Errors|Campaign List/Exclude & Errors]]
-- [[_COMMUNITY_profile  profile.test|profile / profile.test]]
-- [[_COMMUNITY_discoverTargets  wait-for-logged-in-state|discoverTargets / wait-for-logged-in-state]]
-- [[_COMMUNITY_message  MessageRepository|message / MessageRepository]]
-- [[_COMMUNITY_CampaignService  campaign-create|CampaignService / campaign-create]]
-- [[_COMMUNITY_linkedin-reference  linkedin-url|linkedin-reference / linkedin-url]]
-- [[_COMMUNITY_client  discovery|client / discovery]]
-- [[_COMMUNITY_getStdout  resolvePersonIds|getStdout / resolvePersonIds]]
-- [[_COMMUNITY_Project Conventions & Governance|Project Conventions & Governance]]
-- [[_COMMUNITY_@insoftexlhremote-mcp  @insoftexlhremote-cli|@insoftex/lhremote-mcp / @insoftex/lhremote-cli]]
-- [[_COMMUNITY_app  AppService|app / AppService]]
-- [[_COMMUNITY_source-type-registry  CollectionService|source-type-registry / CollectionService]]
-- [[_COMMUNITY_getStderr  check-replies.test|getStderr / check-replies.test]]
-- [[_COMMUNITY_LauncherService  .ensureConnected|LauncherService / .ensureConnected]]
-- [[_COMMUNITY_CHANGELOG  0.2.0 — 2026-02-16|CHANGELOG / 0.2.0 — 2026-02-16]]
-- [[_COMMUNITY_listListeningTcpPorts  list-listening-ports|listListeningTcpPorts / list-listening-ports]]
-- [[_COMMUNITY_errors  campaign-exclude-list|errors / campaign-exclude-list]]
-- [[_COMMUNITY_package  scripts|package / scripts]]
-- [[_COMMUNITY_CLI Command Reference Docs|CLI Command Reference Docs]]
-- [[_COMMUNITY_CDPClient  get-feed.test|CDPClient / get-feed.test]]
-- [[_COMMUNITY_campaign-format  errorMessage|campaign-format / errorMessage]]
-- [[_COMMUNITY_mock-helpers  campaign-exclude-list.test|mock-helpers / campaign-exclude-list.test]]
-- [[_COMMUNITY_ConnectionOptions  CollectionListRepository|ConnectionOptions / CollectionListRepository]]
-- [[_COMMUNITY_build-linkedin-url  url-templates|build-linkedin-url / url-templates]]
-- [[_COMMUNITY_sn-url-builder  url-builder|sn-url-builder / url-builder]]
-- [[_COMMUNITY_compilerOptions  tsconfig.base|compilerOptions / tsconfig.base]]
-- [[_COMMUNITY_DatabaseClient  client|DatabaseClient / client]]
-- [[_COMMUNITY_Action Budget & Rate Limits|Action Budget & Rate Limits]]
-- [[_COMMUNITY_package  scripts|package / scripts]]
-- [[_COMMUNITY_status  findApp|status / findApp]]
-- [[_COMMUNITY_HumanizedMouse  .vmEval|HumanizedMouse / .vmEval]]
-- [[_COMMUNITY_ephemeral-campaign.test  MOCKACTIONS|ephemeral-campaign.test / MOCKACTIONS]]
-- [[_COMMUNITY_registerAllTools  server|registerAllTools / server]]
-- [[_COMMUNITY_action-types  action-types.test|action-types / action-types.test]]
-- [[_COMMUNITY_Instance Visibility Process-Role Taxonomy and|Instance Visibility: Process-Role Taxonomy and]]
-- [[_COMMUNITY_campaign-delete.test  campaign-delete|campaign-delete.test / campaign-delete]]
-- [[_COMMUNITY_Instance Stability Launcher Queue &|Instance Stability: Launcher Queue &]]
-- [[_COMMUNITY_ADR-008 Launcher Queue and Instance|ADR-008: Launcher Queue and Instance]]
-- [[_COMMUNITY_ADR-009 Async Operation Model|ADR-009: Async Operation Model /]]
-- [[_COMMUNITY_InstanceService  monitor-collecting-saga|InstanceService / monitor-collecting-saga]]
-- [[_COMMUNITY_Development  Contributing to lhremote|Development / Contributing to lhremote]]
-- [[_COMMUNITY_update-command-readmes.mjs  replaceGeneratedSection|update-command-readmes.mjs / replaceGeneratedSection]]
-- [[_COMMUNITY_MCP Trust Model  Security|MCP Trust Model / Security]]
-- [[_COMMUNITY_gather-raw-processes  gather-raw-processes.test|gather-raw-processes / gather-raw-processes.test]]
-- [[_COMMUNITY_CIRelease Version Sync|CI/Release Version Sync]]
-- [[_COMMUNITY_discoverAllDatabases  discovery.integration.test|discoverAllDatabases / discovery.integration.test]]
-- [[_COMMUNITY_import-people-from-urls  handleImportPeopleFromUrls|import-people-from-urls / handleImportPeopleFromUrls]]
-- [[_COMMUNITY_ADR-007 Profile and Company Page|ADR-007: Profile and Company Page]]
-- [[_COMMUNITY_Profile Navigation Diagnostics|Profile Navigation Diagnostics]]
-- [[_COMMUNITY_Async Operations  Management tools|Async Operations / Management tools]]
-- [[_COMMUNITY_lhremote MCP — Tool Surface|lhremote MCP — Tool Surface]]
-- [[_COMMUNITY_Campaigns  campaign-clone-action|Campaigns / campaign-clone-action]]
-- [[_COMMUNITY_ADR-001 Monorepo Package Structure|ADR-001: Monorepo Package Structure /]]
-- [[_COMMUNITY_ADR-002 CDP-Based Automation via Electron|ADR-002: CDP-Based Automation via Electron]]
-- [[_COMMUNITY_ADR-004 Three-Tier Testing Strategy|ADR-004: Three-Tier Testing Strategy /]]
-- [[_COMMUNITY_ADR-005 Error Hierarchy Design|ADR-005: Error Hierarchy Design /]]
-- [[_COMMUNITY_Workflow Patterns  Campaign Action|Workflow Patterns / Campaign Action]]
-- [[_COMMUNITY_LinkedIn Search URL Construction|LinkedIn Search URL Construction /]]
-- [[_COMMUNITY_package  engines|package / engines]]
-- [[_COMMUNITY_SKILL  CDP Automation via|SKILL / CDP Automation via]]
-- [[_COMMUNITY_ADR-003 SQLite Database Access via|ADR-003: SQLite Database Access via]]
-- [[_COMMUNITY_Packaging — lhremote .mcpb extension|Packaging — lhremote .mcpb extension]]
-- [[_COMMUNITY_resolve-linkedin-entity  resolveLinkedInEntity|resolve-linkedin-entity / resolveLinkedInEntity]]
-- [[_COMMUNITY_Feed & Posts  comment-on-post|Feed & Posts / comment-on-post]]
-- [[_COMMUNITY_LinkedIn Actions  endorse-skills|LinkedIn Actions / endorse-skills]]
-- [[_COMMUNITY_query-messages.test  query-messages|query-messages.test / query-messages]]
-- [[_COMMUNITY_ADR-006 Operations Layer  Alternatives|ADR-006: Operations Layer / Alternatives]]
-- [[_COMMUNITY_Key Exports  Action Catalog|Key Exports / Action Catalog]]
-- [[_COMMUNITY_Development Specification  App Lifecycle|Development Specification / App Lifecycle]]
-- [[_COMMUNITY_tsconfig  compilerOptions|tsconfig / compilerOptions]]
-- [[_COMMUNITY_resolveAccount  account-resolution|resolveAccount / account-resolution]]
-- [[_COMMUNITY_instance-detection.regression.test  setupSixInstancesLauncherDown|instance-detection.regression.test / setupSixInstancesLauncherDown]]
-- [[_COMMUNITY_Troubleshooting  Application binary not|Troubleshooting / Application binary not]]
-- [[_COMMUNITY_Campaign Targeting  campaign-exclude-add|Campaign Targeting / campaign-exclude-add]]
-- [[_COMMUNITY_CampaignExcludeListRepository  .resolveExcludeListContext|CampaignExcludeListRepository / .resolveExcludeListContext]]
-- [[_COMMUNITY_server  repository|server / repository]]
-- [[_COMMUNITY_query-profile.test  query-profile|query-profile.test / query-profile]]
-- [[_COMMUNITY_E2E Testing Strategy & Helpers|E2E Testing Strategy & Helpers]]
-- [[_COMMUNITY_tsconfig  compilerOptions|tsconfig / compilerOptions]]
-- [[_COMMUNITY_tsconfig  compilerOptions|tsconfig / compilerOptions]]
-- [[_COMMUNITY_devDependencies  entryPoints|devDependencies / entryPoints]]
-- [[_COMMUNITY_query-messages  handleQueryMessages|query-messages / handleQueryMessages]]
-- [[_COMMUNITY_tsconfig  compilerOptions|tsconfig / compilerOptions]]
-- [[_COMMUNITY_tsconfig  compilerOptions|tsconfig / compilerOptions]]
-- [[_COMMUNITY_campaign-clone-action  campaign-clone-action.test|campaign-clone-action / campaign-clone-action.test]]
-- [[_COMMUNITY_scrape-messaging-history  scrape-messaging-history.test|scrape-messaging-history / scrape-messaging-history.test]]
-- [[_COMMUNITY_app.test  MockWebSocket|app.test / MockWebSocket]]
-- [[_COMMUNITY_query-profiles-bulk.test  query-profiles-bulk|query-profiles-bulk.test / query-profiles-bulk]]
-- [[_COMMUNITY_SKILL  CDP Automation via|SKILL / CDP Automation via]]
-- [[_COMMUNITY_009-async-operation-model  Async Operations Documentation|009-async-operation-model / Async Operations Documentation]]
-- [[_COMMUNITY_MockWebSocket  .emit|MockWebSocket / .emit]]
-- [[_COMMUNITY_typedoc  excludeInternal|typedoc / excludeInternal]]
-- [[_COMMUNITY_Copilot Review Instructions — lhremote|Copilot Review Instructions — lhremote]]
-- [[_COMMUNITY_Instance & Account Visibility|Instance & Account Visibility /]]
-- [[_COMMUNITY_resolveAccount  account-resolution|resolveAccount / account-resolution]]
-- [[_COMMUNITY_resolveAccount  account-resolution|resolveAccount / account-resolution]]
-- [[_COMMUNITY_resolveAccount  account-resolution|resolveAccount / account-resolution]]
-- [[_COMMUNITY_scripts  build|scripts / build]]
-- [[_COMMUNITY_Collections  add-people-to-collection|Collections / add-people-to-collection]]
-- [[_COMMUNITY_campaign-statistics  CampaignStatisticsRepository|campaign-statistics / CampaignStatisticsRepository]]
-- [[_COMMUNITY_collection-spike.e2e.test  probeExpression|collection-spike.e2e.test / probeExpression]]
-- [[_COMMUNITY_build-linkedin-url  build-linkedin-url.test|build-linkedin-url / build-linkedin-url.test]]
-- [[_COMMUNITY_query-profiles.test  query-profiles|query-profiles.test / query-profiles]]
-- [[_COMMUNITY_Test Review Instructions  Three-Tier|Test Review Instructions / Three-Tier]]
-- [[_COMMUNITY_MCP Agent Capabilities  MCP|MCP Agent Capabilities / MCP]]
-- [[_COMMUNITY_CI Workflow  Codecov Coverage|CI Workflow / Codecov Coverage]]
-- [[_COMMUNITY_add-people-to-collection.test  add-people-to-collection|add-people-to-collection.test / add-people-to-collection]]
-- [[_COMMUNITY_remove-people-from-collection.test  remove-people-from-collection|remove-people-from-collection.test / remove-people-from-collection]]
-- [[_COMMUNITY_scrape-messaging-history.test  scrape-messaging-history|scrape-messaging-history.test / scrape-messaging-history]]
-- [[_COMMUNITY_visit-profile.test  visit-profile|visit-profile.test / visit-profile]]
-- [[_COMMUNITY_Reference Data Embeddable Constants|Reference Data Embeddable Constants /]]
-- [[_COMMUNITY_CDPClient  get-feed.test|CDPClient / get-feed.test]]
-- [[_COMMUNITY_TypeScript base configuration  cli|TypeScript base configuration / cli]]
-- [[_COMMUNITY_dependencies  devtools-protocol|dependencies / devtools-protocol]]
-- [[_COMMUNITY_.testing  import|./testing / import]]
-- [[_COMMUNITY_package  scripts|package / scripts]]
-- [[_COMMUNITY_package  scripts|package / scripts]]
-- [[_COMMUNITY_MCP Tools  CLI Usage|MCP Tools / CLI Usage]]
-- [[_COMMUNITY_CLI Command Surface  Instance|CLI Command Surface / Instance]]
-- [[_COMMUNITY_Utilities  describe-actions|Utilities / describe-actions]]
-- [[_COMMUNITY_acquire-launcher.test  MockLauncherService|acquire-launcher.test / MockLauncherService]]
-- [[_COMMUNITY_launcher  get-errors|launcher / get-errors]]
-- [[_COMMUNITY_campaign-delete.test  campaign-delete|campaign-delete.test / campaign-delete]]
-- [[_COMMUNITY_campaign-export.test  campaign-export|campaign-export.test / campaign-export]]
-- [[_COMMUNITY_campaign-statistics.test  campaign-statistics|campaign-statistics.test / campaign-statistics]]
-- [[_COMMUNITY_campaign-status.test  campaign-status|campaign-status.test / campaign-status]]
-- [[_COMMUNITY_check-status.test  check-status|check-status.test / check-status]]
-- [[_COMMUNITY_delete-collection.test  delete-collection|delete-collection.test / delete-collection]]
-- [[_COMMUNITY_list-reference-data.test  list-reference-data|list-reference-data.test / list-reference-data]]
-- [[_COMMUNITY_resolve-entity.test  resolve-entity|resolve-entity.test / resolve-entity]]
-- [[_COMMUNITY_CDP Connection Model & Port|CDP Connection Model & Port]]
-- [[_COMMUNITY_SKILL  LinkedIn Entity Resolution|SKILL / LinkedIn Entity Resolution]]
-- [[_COMMUNITY_Boolean Expressions Keywords Field|Boolean Expressions Keywords Field /]]
-- [[_COMMUNITY_package  scripts|package / scripts]]
-- [[_COMMUNITY_build-bundle.mjs  dirname|build-bundle.mjs / dirname]]
-- [[_COMMUNITY_check-licenses  ALLOWEDLICENSES|check-licenses / ALLOWEDLICENSES]]
-- [[_COMMUNITY_mcp-claude.e2e.test  claudeAvailable|mcp-claude.e2e.test / claudeAvailable]]
-- [[_COMMUNITY_helpers  mcpSuccess|helpers / mcpSuccess]]
-- [[_COMMUNITY_check-status  check-status.test|check-status / check-status.test]]
-- [[_COMMUNITY_describe-actions.test  describe-actions|describe-actions.test / describe-actions]]
-- [[_COMMUNITY_list-orphans.test  list-orphans|list-orphans.test / list-orphans]]
-- [[_COMMUNITY_list-workspaces  list-workspaces.test|list-workspaces / list-workspaces.test]]
-- [[_COMMUNITY_Release Pipeline  Dependabot Configuration|Release Pipeline / Dependabot Configuration]]
-- [[_COMMUNITY_launcher-cdp-gate  withLauncherCDPGate|launcher-cdp-gate / withLauncherCDPGate]]
-- [[_COMMUNITY_Rate Limiting  rate-limiting|Rate Limiting / rate-limiting]]
-- [[_COMMUNITY_campaign-add-action.test  campaign-add-action|campaign-add-action.test / campaign-add-action]]
-- [[_COMMUNITY_campaign-erase.test  campaign-erase|campaign-erase.test / campaign-erase]]
-- [[_COMMUNITY_campaign-remove-action.test  campaign-remove-action|campaign-remove-action.test / campaign-remove-action]]
-- [[_COMMUNITY_campaign-reorder-actions.test  campaign-reorder-actions|campaign-reorder-actions.test / campaign-reorder-actions]]
-- [[_COMMUNITY_campaign-stop.test  campaign-stop|campaign-stop.test / campaign-stop]]
-- [[_COMMUNITY_campaign-update-action.test  campaign-update-action|campaign-update-action.test / campaign-update-action]]
-- [[_COMMUNITY_collect-people.test  collect-people|collect-people.test / collect-people]]
-- [[_COMMUNITY_comment-on-post.test  comment-on-post|comment-on-post.test / comment-on-post]]
-- [[_COMMUNITY_create-collection.test  create-collection|create-collection.test / create-collection]]
-- [[_COMMUNITY_describe-actions.test  describe-actions|describe-actions.test / describe-actions]]
-- [[_COMMUNITY_dismiss-errors.test  dismiss-errors|dismiss-errors.test / dismiss-errors]]
-- [[_COMMUNITY_endorse-skills.test  endorse-skills|endorse-skills.test / endorse-skills]]
-- [[_COMMUNITY_enrich-profile.test  enrich-profile|enrich-profile.test / enrich-profile]]
-- [[_COMMUNITY_get-action-budget.test  get-action-budget|get-action-budget.test / get-action-budget]]
-- [[_COMMUNITY_get-errors.test  get-errors|get-errors.test / get-errors]]
-- [[_COMMUNITY_get-post.test  get-post|get-post.test / get-post]]
-- [[_COMMUNITY_get-post-stats.test  get-post-stats|get-post-stats.test / get-post-stats]]
-- [[_COMMUNITY_get-profile-activity.test  get-profile-activity|get-profile-activity.test / get-profile-activity]]
-- [[_COMMUNITY_import-people-from-collection.test  import-people-from-collection|import-people-from-collection.test / import-people-from-collection]]
-- [[_COMMUNITY_like-person-posts.test  like-person-posts|like-person-posts.test / like-person-posts]]
-- [[_COMMUNITY_react-to-comment.test  react-to-comment|react-to-comment.test / react-to-comment]]
-- [[_COMMUNITY_remove-connection.test  remove-connection|remove-connection.test / remove-connection]]
-- [[_COMMUNITY_handleRestartInstance  restart-instance.test|handleRestartInstance / restart-instance.test]]
-- [[_COMMUNITY_search-posts.test  search-posts|search-posts.test / search-posts]]
-- [[_COMMUNITY_send-inmail.test  send-inmail|send-inmail.test / send-inmail]]
-- [[_COMMUNITY_send-invite.test  send-invite|send-invite.test / send-invite]]
-- [[_COMMUNITY_Windows Auto-Start & Boot Behavior|Windows Auto-Start & Boot Behavior]]
-- [[_COMMUNITY_repository  directory|repository / directory]]
-- [[_COMMUNITY_create-fixture  db|create-fixture / db]]
-- [[_COMMUNITY_cli  program|cli / program]]
-- [[_COMMUNITY_server.test  connectPair|server.test / connectPair]]
-- [[_COMMUNITY_campaign-create.test  JSONCONFIG|campaign-create.test / JSONCONFIG]]
-- [[_COMMUNITY_saga-control-spike.e2e.test  findings|saga-control-spike.e2e.test / findings]]
-- [[_COMMUNITY_state-spike.e2e.test  findings|state-spike.e2e.test / findings]]
-- [[_COMMUNITY_add-people-to-collection.test  add-people-to-collection|add-people-to-collection.test / add-people-to-collection]]
-- [[_COMMUNITY_campaign-list-people.test  campaign-list-people|campaign-list-people.test / campaign-list-people]]
-- [[_COMMUNITY_account-id-forwarding  describeAccountIdForwarding|account-id-forwarding / describeAccountIdForwarding]]
-- [[_COMMUNITY_account-id-forwarding  describeAccountIdForwarding|account-id-forwarding / describeAccountIdForwarding]]
-- [[_COMMUNITY_check-replies.test  check-replies|check-replies.test / check-replies]]
-- [[_COMMUNITY_dismiss-errors.test  dismiss-errors|dismiss-errors.test / dismiss-errors]]
-- [[_COMMUNITY_get-post.test  get-post|get-post.test / get-post]]
-- [[_COMMUNITY_account-id-forwarding  describeAccountIdForwarding|account-id-forwarding / describeAccountIdForwarding]]
-- [[_COMMUNITY_account-id-forwarding  describeAccountIdForwarding|account-id-forwarding / describeAccountIdForwarding]]
-- [[_COMMUNITY_list-collections.test  list-collections|list-collections.test / list-collections]]
-- [[_COMMUNITY_remove-people-from-collection.test  remove-people-from-collection|remove-people-from-collection.test / remove-people-from-collection]]
-- [[_COMMUNITY_scrape-messaging-history.test  scrape-messaging-history|scrape-messaging-history.test / scrape-messaging-history]]
-- [[_COMMUNITY_Campaign Target Verification by LinkedIn|Campaign Target Verification by LinkedIn]]
-- [[_COMMUNITY_package-for-windows.sh  package-for-windows.sh script|package-for-windows.sh / package-for-windows.sh script]]
-- [[_COMMUNITY_get-throttle-status  handleGetThrottleStatus|get-throttle-status / handleGetThrottleStatus]]
-- [[_COMMUNITY_launch-app  handleLaunchApp|launch-app / handleLaunchApp]]
-- [[_COMMUNITY_quit-app  handleQuitApp|quit-app / handleQuitApp]]
-- [[_COMMUNITY_campaign-create.test  MOCKCONFIG|campaign-create.test / MOCKCONFIG]]
-- [[_COMMUNITY_campaign-get.test  MOCKACTIONS|campaign-get.test / MOCKACTIONS]]
-- [[_COMMUNITY_comment-dom-spike.e2e.test  navigateAndWait|comment-dom-spike.e2e.test / navigateAndWait]]
-- [[_COMMUNITY_Claude marketplace listing  Claude|Claude marketplace listing / Claude]]
-- [[_COMMUNITY_Claude Code local settings|Claude Code local settings /]]
-- [[_COMMUNITY_campaign-update.test  MOCKRESULT|campaign-update.test / MOCKRESULT]]
-- [[_COMMUNITY_campaign-list.test  MOCKCAMPAIGNS|campaign-list.test / MOCKCAMPAIGNS]]
-- [[_COMMUNITY_campaign-update.test  MOCKCAMPAIGN|campaign-update.test / MOCKCAMPAIGN]]
-- [[_COMMUNITY_pnpm-workspace  packages workspace packages|pnpm-workspace / packages/ workspace packages]]
-- [[_COMMUNITY_campaign-action-management.e2e.test  TESTCAMPAIGNYAML|campaign-action-management.e2e.test / TESTCAMPAIGNYAML]]
-- [[_COMMUNITY_campaign-advanced.e2e.test  TESTCAMPAIGNYAML|campaign-advanced.e2e.test / TESTCAMPAIGNYAML]]
-- [[_COMMUNITY_campaign-exclude.e2e.test  TESTCAMPAIGNYAML|campaign-exclude.e2e.test / TESTCAMPAIGNYAML]]
-- [[_COMMUNITY_campaign-execution.e2e.test  TESTCAMPAIGNYAML|campaign-execution.e2e.test / TESTCAMPAIGNYAML]]
-- [[_COMMUNITY_campaign-lifecycle.e2e.test  TESTCAMPAIGNYAML|campaign-lifecycle.e2e.test / TESTCAMPAIGNYAML]]
-- [[_COMMUNITY_campaign-people.e2e.test  TESTCAMPAIGNYAML|campaign-people.e2e.test / TESTCAMPAIGNYAML]]
-- [[_COMMUNITY_campaign-reorder-after-edits.e2e.test  CAMPAIGNYAML|campaign-reorder-after-edits.e2e.test / CAMPAIGNYAML]]
-- [[_COMMUNITY_collections.e2e.test  TESTCAMPAIGNYAML|collections.e2e.test / TESTCAMPAIGNYAML]]
-- [[_COMMUNITY_import-people-from-urls.e2e.test  TESTCAMPAIGNYAML|import-people-from-urls.e2e.test / TESTCAMPAIGNYAML]]
-- [[_COMMUNITY_vitest.e2e.config  CONFIGDIR|vitest.e2e.config / CONFIGDIR]]
-- [[_COMMUNITY_GitHub Funding|GitHub Funding]]
-- [[_COMMUNITY_ADR-002 CDP-Based Automation|ADR-002: CDP-Based Automation]]
-- [[_COMMUNITY_ADR-003 SQLite Direct Access|ADR-003: SQLite Direct Access]]
-- [[_COMMUNITY_ADR-008 Launcher Queue and Readiness|ADR-008: Launcher Queue and Readiness]]
-- [[_COMMUNITY_Contributor License Agreement|Contributor License Agreement]]
-- [[_COMMUNITY_CampaignService|CampaignService]]
-- [[_COMMUNITY_CDPClient|CDPClient]]
-- [[_COMMUNITY_InstanceService|InstanceService]]
-- [[_COMMUNITY_LauncherService|LauncherService]]
-- [[_COMMUNITY_Packaging Guide|Packaging Guide]]
-- [[_COMMUNITY_LinkedIn Rate Limiting Guide|LinkedIn Rate Limiting Guide]]
-- [[_COMMUNITY_GitHub Pages Base Target|GitHub Pages Base Target]]
-- [[_COMMUNITY_Bug Report Template|Bug Report Template]]
-- [[_COMMUNITY_Issue Template Config|Issue Template Config]]
-- [[_COMMUNITY_Feature Request Template|Feature Request Template]]
-- [[_COMMUNITY_lhremote.mcpb|lhremote.mcpb]]
-- [[_COMMUNITY_core API documentation config|core API documentation config]]
-- [[_COMMUNITY_Prettier code formatter configuration|Prettier code formatter configuration]]
-- [[_COMMUNITY_ESBuild Bundle Builder|ESBuild Bundle Builder]]
-- [[_COMMUNITY_Windows ZIP Packager|Windows ZIP Packager]]
-- [[_COMMUNITY_lhremote-mcp Skill|lhremote-mcp Skill]]
-- [[_COMMUNITY_VSCode editor settings|VSCode editor settings]]
+- resolveAccount / account-resolution
+- instance-context / withInstanceDatabase
+- helpers / mcpSuccess
+- errors / instance
+- ephemeral-action / executeEphemeralAction
+- dom-automation / comment-on-post
+- Campaign CRUD Operations
+- mock-server / createMockServer
+- account-id-forwarding / describeAccountIdForwarding
+- OperationRegistry / operation-registry
+- Campaign Repository (DB Layer)
+- get-post-engagers / get-post
+- devDependencies / package
+- package / scripts
+- delay / get-feed
+- app-discovery / process-inspector
+- e2e-helpers / globalSetup
+- InstanceService / monitor-collecting-saga
+- instance-lifecycle / instance-lifecycle.test
+- instance-context.test / instance-readiness
+- gaussianDelay / dismiss-feed-post
+- package / scripts
+- query-messages.test / mockDb
+- program / createProgram
+- Campaign List/Exclude & Errors
+- profile / profile.test
+- discoverTargets / wait-for-logged-in-state
+- message / MessageRepository
+- CampaignService / campaign-create
+- linkedin-reference / linkedin-url
+- client / discovery
+- getStdout / resolvePersonIds
+- Project Conventions & Governance
+- @insoftex/lhremote-mcp / @insoftex/lhremote-cli
+- app / AppService
+- source-type-registry / CollectionService
+- getStderr / check-replies.test
+- LauncherService / .ensureConnected
+- CHANGELOG / 0.2.0 — 2026-02-16
+- listListeningTcpPorts / list-listening-ports
+- errors / campaign-exclude-list
+- package / scripts
+- CLI Command Reference Docs
+- CDPClient / get-feed.test
+- campaign-format / errorMessage
+- mock-helpers / campaign-exclude-list.test
+- ConnectionOptions / CollectionListRepository
+- build-linkedin-url / url-templates
+- sn-url-builder / url-builder
+- compilerOptions / tsconfig.base
+- DatabaseClient / client
+- Action Budget & Rate Limits
+- package / scripts
+- status / findApp
+- HumanizedMouse / .vmEval
+- ephemeral-campaign.test / MOCKACTIONS
+- registerAllTools / server
+- action-types / action-types.test
+- Instance Visibility: Process-Role Taxonomy and
+- campaign-delete.test / campaign-delete
+- Instance Stability: Launcher Queue &
+- ADR-008: Launcher Queue and Instance
+- ADR-009: Async Operation Model /
+- InstanceService / monitor-collecting-saga
+- Development / Contributing to lhremote
+- update-command-readmes.mjs / replaceGeneratedSection
+- MCP Trust Model / Security
+- gather-raw-processes / gather-raw-processes.test
+- CI/Release Version Sync
+- discoverAllDatabases / discovery.integration.test
+- import-people-from-urls / handleImportPeopleFromUrls
+- ADR-007: Profile and Company Page
+- Profile Navigation Diagnostics
+- Async Operations / Management tools
+- lhremote MCP — Tool Surface
+- Campaigns / campaign-clone-action
+- ADR-001: Monorepo Package Structure /
+- ADR-002: CDP-Based Automation via Electron
+- ADR-004: Three-Tier Testing Strategy /
+- ADR-005: Error Hierarchy Design /
+- Workflow Patterns / Campaign Action
+- LinkedIn Search URL Construction /
+- package / engines
+- SKILL / CDP Automation via
+- ADR-003: SQLite Database Access via
+- Packaging — lhremote .mcpb extension
+- resolve-linkedin-entity / resolveLinkedInEntity
+- Feed & Posts / comment-on-post
+- LinkedIn Actions / endorse-skills
+- query-messages.test / query-messages
+- ADR-006: Operations Layer / Alternatives
+- Key Exports / Action Catalog
+- Development Specification / App Lifecycle
+- tsconfig / compilerOptions
+- resolveAccount / account-resolution
+- instance-detection.regression.test / setupSixInstancesLauncherDown
+- Troubleshooting / Application binary not
+- Campaign Targeting / campaign-exclude-add
+- CampaignExcludeListRepository / .resolveExcludeListContext
+- server / repository
+- query-profile.test / query-profile
+- E2E Testing Strategy & Helpers
+- tsconfig / compilerOptions
+- tsconfig / compilerOptions
+- devDependencies / entryPoints
+- query-messages / handleQueryMessages
+- tsconfig / compilerOptions
+- tsconfig / compilerOptions
+- campaign-clone-action / campaign-clone-action.test
+- scrape-messaging-history / scrape-messaging-history.test
+- app.test / MockWebSocket
+- query-profiles-bulk.test / query-profiles-bulk
+- SKILL / CDP Automation via
+- 009-async-operation-model / Async Operations Documentation
+- MockWebSocket / .emit
+- typedoc / excludeInternal
+- Copilot Review Instructions — lhremote
+- Instance & Account Visibility /
+- resolveAccount / account-resolution
+- resolveAccount / account-resolution
+- resolveAccount / account-resolution
+- scripts / build
+- Collections / add-people-to-collection
+- campaign-statistics / CampaignStatisticsRepository
+- collection-spike.e2e.test / probeExpression
+- build-linkedin-url / build-linkedin-url.test
+- query-profiles.test / query-profiles
+- Test Review Instructions / Three-Tier
+- MCP Agent Capabilities / MCP
+- CI Workflow / Codecov Coverage
+- add-people-to-collection.test / add-people-to-collection
+- remove-people-from-collection.test / remove-people-from-collection
+- scrape-messaging-history.test / scrape-messaging-history
+- visit-profile.test / visit-profile
+- Reference Data Embeddable Constants /
+- CDPClient / get-feed.test
+- TypeScript base configuration / cli
+- dependencies / devtools-protocol
+- ./testing / import
+- package / scripts
+- package / scripts
+- MCP Tools / CLI Usage
+- CLI Command Surface / Instance
+- Utilities / describe-actions
+- acquire-launcher.test / MockLauncherService
+- launcher / get-errors
+- campaign-delete.test / campaign-delete
+- campaign-export.test / campaign-export
+- campaign-statistics.test / campaign-statistics
+- campaign-status.test / campaign-status
+- check-status.test / check-status
+- delete-collection.test / delete-collection
+- list-reference-data.test / list-reference-data
+- resolve-entity.test / resolve-entity
+- CDP Connection Model & Port
+- SKILL / LinkedIn Entity Resolution
+- Boolean Expressions Keywords Field /
+- package / scripts
+- build-bundle.mjs / dirname
+- check-licenses / ALLOWEDLICENSES
+- mcp-claude.e2e.test / claudeAvailable
+- mention-autocomplete-spike.e2e.test / captureEditorState
+- helpers / mcpSuccess
+- check-status / check-status.test
+- describe-actions.test / describe-actions
+- list-orphans.test / list-orphans
+- list-workspaces / list-workspaces.test
+- Release Pipeline / Dependabot Configuration
+- launcher-cdp-gate / withLauncherCDPGate
+- Rate Limiting / rate-limiting
+- campaign-add-action.test / campaign-add-action
+- campaign-erase.test / campaign-erase
+- campaign-remove-action.test / campaign-remove-action
+- campaign-reorder-actions.test / campaign-reorder-actions
+- campaign-stop.test / campaign-stop
+- campaign-update-action.test / campaign-update-action
+- collect-people.test / collect-people
+- comment-on-post.test / comment-on-post
+- create-collection.test / create-collection
+- describe-actions.test / describe-actions
+- dismiss-errors.test / dismiss-errors
+- endorse-skills.test / endorse-skills
+- enrich-profile.test / enrich-profile
+- get-action-budget.test / get-action-budget
+- get-errors.test / get-errors
+- get-post.test / get-post
+- get-profile-activity.test / get-profile-activity
+- import-people-from-collection.test / import-people-from-collection
+- like-person-posts.test / like-person-posts
+- react-to-comment.test / react-to-comment
+- remove-connection.test / remove-connection
+- handleRestartInstance / restart-instance.test
+- search-posts.test / search-posts
+- send-inmail.test / send-inmail
+- send-invite.test / send-invite
+- Windows Auto-Start & Boot Behavior
+- repository / directory
+- create-fixture / db
+- cli / program
+- server.test / connectPair
+- campaign-create.test / JSONCONFIG
+- saga-control-spike.e2e.test / findings
+- selectors.e2e.test / getCenter
+- state-spike.e2e.test / findings
+- add-people-to-collection.test / add-people-to-collection
+- campaign-list-people.test / campaign-list-people
+- account-id-forwarding / describeAccountIdForwarding
+- account-id-forwarding / describeAccountIdForwarding
+- check-replies.test / check-replies
+- dismiss-errors.test / dismiss-errors
+- get-post.test / get-post
+- account-id-forwarding / describeAccountIdForwarding
+- list-collections.test / list-collections
+- remove-people-from-collection.test / remove-people-from-collection
+- scrape-messaging-history.test / scrape-messaging-history
+- Campaign Target Verification by LinkedIn
+- package-for-windows.sh / package-for-windows.sh script
+- get-throttle-status / handleGetThrottleStatus
+- launch-app / handleLaunchApp
+- campaign-create.test / MOCKCONFIG
+- campaign-get.test / MOCKACTIONS
+- Claude marketplace listing / Claude
+- Claude Code local settings /
+- campaign-create / handleCampaignCreate
+- campaign-update / handleCampaignUpdate
+- dismiss-feed-post / handleDismissFeedPost
+- ensure-instances / handleEnsureInstances
+- hide-feed-author / handleHideFeedAuthor
+- hide-feed-author-profile / handleHideFeedAuthorProfile
+- list-orphans / handleListOrphans
+- reap-orphans / handleReapOrphans
+- unfollow-from-feed / handleUnfollowFromFeed
+- unfollow-profile / handleUnfollowProfile
+- campaign-update.test / MOCKRESULT
+- navigate-to-profile.test / makeClient
+- campaign-update.test / MOCKCAMPAIGN
+- pnpm-workspace / packages/ workspace packages
+- campaign-exclude.e2e.test / TESTCAMPAIGNYAML
+- campaign-execution.e2e.test / TESTCAMPAIGNYAML
+- campaign-people.e2e.test / TESTCAMPAIGNYAML
+- campaign-reorder-after-edits.e2e.test / CAMPAIGNYAML
+- collections.e2e.test / TESTCAMPAIGNYAML
+- get-post.e2e.test / fetchPostUrlFromFeed
+- get-post-stats.e2e.test / fetchPostUrlFromFeed
+- get-profile-activity.e2e.test / fetchProfilePublicIdFromFeed
+- import-people-from-urls.e2e.test / TESTCAMPAIGNYAML
+- vitest.e2e.config / CONFIGDIR
+- GitHub Funding
+- ADR-002: CDP-Based Automation
+- ADR-003: SQLite Direct Access
+- ADR-008: Launcher Queue and Readiness
+- Contributor License Agreement
+- CampaignService
+- CDPClient
+- InstanceService
+- LauncherService
+- Packaging Guide
+- LinkedIn Rate Limiting Guide
+- GitHub Pages Base Target
+- Bug Report Template
+- Issue Template Config
+- Feature Request Template
+- lhremote.mcpb
+- core API documentation config
+- Prettier code formatter configuration
+- ESBuild Bundle Builder
+- Windows ZIP Packager
+- lhremote-mcp Skill
+- app-service.e2e.test
+- campaign-repository.e2e.test
+- check-replies.e2e.test
+- check-status.e2e.test
+- cli.test
+- dismiss-instance-dialog.e2e.test
+- engagement.e2e.test
+- vitest.config
+- VSCode editor settings
 
 ## God Nodes (most connected - your core abstractions)
-1. `resolveAccount()` - 129 edges
-2. `ConnectionOptions` - 105 edges
-3. `mcpSuccess()` - 86 edges
-4. `buildCdpOptions()` - 83 edges
-5. `createMockServer()` - 82 edges
-6. `mcpCatchAll()` - 81 edges
-7. `withDatabase()` - 70 edges
-8. `cdpConnectionSchema` - 70 edges
-9. `CDPClient` - 66 edges
-10. `discoverTargets()` - 64 edges
+1. `resolveAccount()` - 197 edges
+2. `mcpSuccess()` - 180 edges
+3. `mcpCatchAll()` - 170 edges
+4. `ConnectionOptions` - 117 edges
+5. `mcpError()` - 106 edges
+6. `buildCdpOptions()` - 103 edges
+7. `withDatabase()` - 103 edges
+8. `withInstanceDatabase()` - 103 edges
+9. `createProgram()` - 101 edges
+10. `registerAllTools()` - 101 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Cross-File Version Synchronization Policy` --references--> `version`  [EXTRACTED]
   CLAUDE.md → package.json
 - `Cross-File Version Synchronization Policy` --references--> `version`  [EXTRACTED]
   CLAUDE.md → server.json
-- `ADR-009: Async Operation Model` --conceptually_related_to--> `OperationRegistry`  [EXTRACTED]
-  docs/adr/009-async-operation-model.md → packages/mcp/src/operation-registry.ts
-- `Tool Risk Tiers (Read/State/Destructive)` --conceptually_related_to--> `MCP Tools`  [INFERRED]
-  SECURITY.md → README.md
-- `LinkedIn Entity Resolution` --conceptually_related_to--> `MCP Tools`  [INFERRED]
-  .claude-plugin/skills/linkedin-search-urls/SKILL.md → README.md
+- `Cross-File Version Synchronization Policy` --references--> `version`  [EXTRACTED]
+  CLAUDE.md → packages/cli/package.json
+- `Cross-File Version Synchronization Policy` --references--> `version`  [EXTRACTED]
+  CLAUDE.md → packages/core/package.json
+- `Cross-File Version Synchronization Policy` --references--> `version`  [EXTRACTED]
+  CLAUDE.md → packages/e2e/package.json
 
 ## Import Cycles
-- None detected.
+- 3-file cycle: `packages/core/src/cdp/app-discovery.ts -> packages/core/src/services/errors.ts -> packages/core/src/cdp/index.ts -> packages/core/src/cdp/app-discovery.ts`
+- 4-file cycle: `packages/core/src/cdp/app-discovery.ts -> packages/core/src/services/errors.ts -> packages/core/src/cdp/index.ts -> packages/core/src/cdp/launcher-queue.ts -> packages/core/src/cdp/app-discovery.ts`
 
 ## Hyperedges (group relationships)
 - **Architecture Decision Records governing lhremote codebase structure** — docs_adr_001_monorepo_package_structure_decision, docs_adr_002_cdp_automation_via_electron_decision, docs_adr_003_sqlite_direct_file_access_decision, docs_adr_004_three_tier_testing_strategy_decision, docs_adr_005_error_hierarchy_design_decision, docs_adr_006_operations_layer_decision, docs_adr_007_profile_ready_selector_strategy_decision, docs_adr_008_launcher_queue_readiness_decision, docs_adr_009_async_operation_model_decision, docs_adr_010_campaign_target_verification_by_url_decision [EXTRACTED 1.00]
 - **Files whose version fields must move together on every release** — package_version, packages_core_package_version, packages_cli_package_version, packages_mcp_package_version, packages_lhremote_package_version, packages_e2e_package_version, claude_plugin_plugin_version, claude_plugin_marketplace_version, server_version [EXTRACTED 1.00]
 - **E2E timeout diagnostics capture flow** — claude_navigatetoprofile, claude_waitforpostload, claude_diagnostics_capture, claude_cdptimeouterror, claude_toctou_concept, claude_waitforelement [EXTRACTED 1.00]
-- **Version 0.24.0 across monorepo** — package_workspace, core_package_lhremote_core, cli_package_lhremote_cli, mcp_package_lhremote_mcp, lhremote_package_lhremote, e2e_package_lhremote_e2e, claude_plugin_plugin_json, claude_plugin_marketplace_json, server_json [INFERRED 0.95]
-- **Three-tier package dependency architecture** — core_package_lhremote_core, cli_package_lhremote_cli, mcp_package_lhremote_mcp, lhremote_package_lhremote, e2e_package_lhremote_e2e [INFERRED 0.85]
-- **Async Operation System (T1-T4)** — adr_009_async_operation_model, adr_009_operation_registry, adr_009_grace_window, adr_009_abortsignal_threading, adr_009_single_writer, adr_009_run_async_op, docs_async_operations_model [EXTRACTED 1.00]
 - **CDP Automation Stack** — adr_002_cdp_automation, adr_002_cdpclient, adr_002_port_discovery, docs_instance_visibility_taxonomy, docs_instance_identity_resolution, lhremote_mcp_cdp_model [INFERRED 0.85]
-- **Security Boundary Model** — security_localhost_trust_boundary, security_cdp_implications, security_mcp_trust_model, security_prompt_injection_risk, security_tool_risk_tiers [EXTRACTED 1.00]
-- **MCP Bundle Distribution Pipeline** — scripts_build_bundle_esbuild_bundler, dist_bundle_lhremote_mcp_production_bundle, dist_mcpb_staging_lhremote_mcp_staging_bundle, dist_mcpb_staging_manifest_windows_deployment [INFERRED 0.85]
-- **CI/CD Pipeline Infrastructure** — workflows_ci_ci_pipeline, workflows_release_release_pipeline, setup_action_composite_setup, _github_dependabot_dependency_updates [INFERRED 0.85]
-- **GitHub Issue Templates** — issue_template_bug_report_form, issue_template_feature_request_form, issue_template_config_issues_config [EXTRACTED 1.00]
 
-## Communities (309 total, 95 thin omitted)
+## Communities (323 total, 84 thin omitted)
 
 ### Community 0 - "resolveAccount / account-resolution"
-Cohesion: 0.05
-Nodes (55): DatabaseClientOptions, campaignAddAction(), CampaignAddActionInput, CampaignAddActionOutput, MOCK_ACTION, campaignExcludeAdd(), CampaignExcludeAddInput, CampaignExcludeAddOutput (+47 more)
+Cohesion: 0.06
+Nodes (72): DatabaseClientOptions, ActionBudgetRepository, CollectionListRepository, addPeopleToCollection(), setupMocks(), campaignAddAction(), MOCK_ACTION, setupMocks() (+64 more)
 
 ### Community 1 - "instance-context / withInstanceDatabase"
 Cohesion: 0.05
-Nodes (45): campaignCreate(), MOCK_CAMPAIGN, MOCK_CONFIG, campaignDelete(), CampaignDeleteInput, CampaignDeleteOutput, campaignErase(), CampaignEraseInput (+37 more)
+Nodes (54): AccountResolutionError, mockedDiscoverAllDatabases, mockedLauncherService, mockedResolveLauncherPort, AppServiceOptions, assertFileExists(), CdpVersionResponse, fileExists() (+46 more)
 
 ### Community 2 - "helpers / mcpSuccess"
-Cohesion: 0.06
-Nodes (37): cdpConnectionSchema, mapErrorToMcpResponse(), mcpCatchAll(), mcpError(), McpResult, mcpSuccess(), ProgressCapableExtra, TextContent (+29 more)
+Cohesion: 0.05
+Nodes (75): assertPostDetailCountsCorroboration(), CaptureCancellationState, capturePostDetailExtractionFailure(), capturePostLoadFailure(), capturePostLoadFailureInner(), diagnosticCaptureEnabled(), ensureSecureDiagnosticDir(), POST_DETAIL_ANCHOR_PROBE_SCRIPT (+67 more)
 
 ### Community 3 - "errors / instance"
-Cohesion: 0.06
-Nodes (40): AccountResolutionError, mockedDiscoverAllDatabases, mockedLauncherService, mockedResolveLauncherPort, ActionExecutionError, AppLaunchError, AppNotFoundError, BudgetExceededError (+32 more)
+Cohesion: 0.08
+Nodes (52): click(), dispatchKey(), ElementBounds, ElementCenter, ElementRect, getElementBounds(), getElementCenter(), getKeyCodeInfo() (+44 more)
 
 ### Community 4 - "ephemeral-action / executeEphemeralAction"
-Cohesion: 0.07
-Nodes (40): endorseSkills(), EndorseSkillsInput, EndorseSkillsOutput, MOCK_RESULT, EnrichmentCategory, enrichProfile(), EnrichProfileInput, EnrichProfileOutput (+32 more)
+Cohesion: 0.09
+Nodes (30): endorseSkills(), EndorseSkillsInput, MOCK_RESULT, enrichProfile(), EnrichProfileInput, MOCK_RESULT, EphemeralActionInput, executeEphemeralAction() (+22 more)
 
 ### Community 5 - "dom-automation / comment-on-post"
-Cohesion: 0.08
-Nodes (48): click(), dispatchKey(), ElementBounds, ElementCenter, ElementRect, getElementCenter(), getKeyCodeInfo(), getViewportHeight() (+40 more)
+Cohesion: 0.04
+Nodes (52): discoverTargets(), Surface, unreadableAfterReadinessCause(), denormalizeCommentUrnToLegacy(), mockClient, setupMocks(), delay, parseTimestamp() (+44 more)
 
 ### Community 6 - "Campaign CRUD Operations"
-Cohesion: 0.06
-Nodes (53): CampaignCreateInput, CampaignCreateOutput, CampaignGetOutput, CampaignReorderActionsInput, CampaignReorderActionsOutput, CampaignStatusInput, CampaignStatusOutput, MOCK_ACTIONS (+45 more)
+Cohesion: 0.04
+Nodes (82): ActionResultRow, CampaignActionRow, CampaignListRow, CampaignOrganizationRow, CampaignPersonRow, CampaignRow, deriveCampaignState(), deriveTargetKind() (+74 more)
 
 ### Community 7 - "mock-server / createMockServer"
-Cohesion: 0.08
-Nodes (29): describeEphemeralActionErrors(), describeInfrastructureErrors(), createMockServer(), ToolEntry, registerCampaignMoveNext(), MOVE_RESULT, MOCK_ACTIONS, REORDER_RESULT (+21 more)
+Cohesion: 0.06
+Nodes (50): campaignCreate(), CampaignCreateInput, MOCK_CAMPAIGN, MOCK_CONFIG, setupMocks(), campaignDelete(), setupMocks(), campaignErase() (+42 more)
 
 ### Community 8 - "account-id-forwarding / describeAccountIdForwarding"
-Cohesion: 0.06
-Nodes (24): describeAccountIdForwarding(), registerCampaignAddAction(), MOCK_ACTION, registerCampaignRemoveAction(), REMOVE_RESULT, registerCampaignRetry(), RETRY_RESULT, registerCampaignStop() (+16 more)
+Cohesion: 0.04
+Nodes (57): count(), bundleFor(), DetectReading, EMPTY_ANCHOR_READINGS, makeClient(), RE_RENDERED, ADR-0007, ADR-0011 (+49 more)
 
 ### Community 9 - "OperationRegistry / operation-registry"
 Cohesion: 0.07
-Nodes (19): wrapProgress(), AsyncOpOutcome, InternalRecord, OperationKind, OperationRecord, OperationRegistry, OperationStatus, ProgressEntry (+11 more)
+Nodes (34): EventListener, PendingRequest, MOCK_TARGETS, CDPConnectionError, CDPError, CDPEvaluationError, CDPTimeoutError, describeError() (+26 more)
 
 ### Community 10 - "Campaign Repository (DB Layer)"
-Cohesion: 0.07
-Nodes (26): ActionResultRow, CampaignActionRow, CampaignListRow, CampaignOrganizationRow, CampaignPersonRow, CampaignRepository, CampaignRow, deriveCampaignState() (+18 more)
+Cohesion: 0.09
+Nodes (30): CampaignRepository, CampaignDocument, CampaignDocumentAction, CampaignDocumentSettings, CampaignFormatError, extractCommonSettings(), getFiniteNumberField(), parseCampaignDocument() (+22 more)
 
 ### Community 11 - "get-post-engagers / get-post"
-Cohesion: 0.09
-Nodes (35): discoverTargets(), CaptureCancellationState, capturePostLoadFailure(), capturePostLoadFailureInner(), ensureSecureDiagnosticDir(), POST_INTERACTION_SELECTOR, waitForPostLoad(), CaptureCancellationState (+27 more)
+Cohesion: 0.05
+Nodes (31): handleBuildUrl(), MOCK_RESULT, MOCK_RESULT, handleCommentOnPost(), MOCK_RESULT, handleDescribeActions(), printActionTypeDetail(), handleEndorseSkills() (+23 more)
 
 ### Community 12 - "devDependencies / package"
-Cohesion: 0.04
-Nodes (46): devDependencies, esbuild, eslint, eslint-config-prettier, @eslint/js, eslint-plugin-header, prettier, turbo (+38 more)
+Cohesion: 0.05
+Nodes (41): esbuild, eslint-config-prettier, @eslint/js, eslint-plugin-header, devDependencies, esbuild, eslint, eslint-config-prettier (+33 more)
 
 ### Community 13 - "package / scripts"
-Cohesion: 0.04
-Nodes (46): author, bin, lhremote-mcp, bugs, dependencies, @insoftex/lhremote-core, @modelcontextprotocol/sdk, zod (+38 more)
+Cohesion: 0.15
+Nodes (13): exports, ./server, ./stdio, ./testing, ./tools, import, types, import (+5 more)
 
 ### Community 14 - "delay / get-feed"
-Cohesion: 0.15
-Nodes (29): humanizedScrollY(), viewportComfortZone(), capturePostUrl(), delay, getFeed(), GetFeedOutput, installClipboardInterceptor(), mapRawPosts() (+21 more)
+Cohesion: 0.09
+Nodes (35): buildLinkedInUrl(), buildBooleanExpression(), isRawExpression(), quoteTerm(), CollectionService, BASIC_SEARCH_ONLY_FILTER_TYPES, buildSNSearchUrl(), encodeFilter() (+27 more)
 
 ### Community 15 - "app-discovery / process-inspector"
-Cohesion: 0.08
-Nodes (30): AppRole, classifyRole(), DiscoveredApp, findApp(), FindAppOptions, PortProbe, probePidPorts(), probeProcess() (+22 more)
+Cohesion: 0.06
+Nodes (54): AppRole, classifyRole(), DiscoveredApp, findApp(), FindAppOptions, PortProbe, probePidPorts(), probeProcess() (+46 more)
 
 ### Community 16 - "e2e-helpers / globalSetup"
-Cohesion: 0.08
-Nodes (36): TEST_CAMPAIGN_YAML, waitForRunnerIdle(), globalSetup(), Phase, assertDefined(), countByKey(), describeE2E(), dismissLauncherPopupDuringQuit() (+28 more)
+Cohesion: 0.06
+Nodes (22): handleCreateCollection(), MOCK_RESULT, handleDismissErrors(), mockedDismissErrors, handleDismissFeedPost(), handleGetActionBudget(), MOCK_BUDGET, handleGetErrors() (+14 more)
 
 ### Community 17 - "InstanceService / monitor-collecting-saga"
-Cohesion: 0.07
-Nodes (19): CollectPeopleOutput, GetErrorsOutput, IsCollectingProbeResult, isRecoverablePopup(), monitorCollectingSaga(), MonitorCollectingSagaOptions, MonitorCollectingSagaResult, MonitorCollectingSagaTimeoutError (+11 more)
+Cohesion: 0.06
+Nodes (22): detectInstancePopups(), IsCollectingProbeResult, isRecoverablePopup(), monitorCollectingSaga(), MonitorCollectingSagaTimeoutError, RECOVERABLE_POPUP_PATTERNS, ProbeShape, isIncorrectContentStateError() (+14 more)
 
 ### Community 18 - "instance-lifecycle / instance-lifecycle.test"
-Cohesion: 0.11
-Nodes (28): invalidateProcessCache(), discoverInstancePort(), RunningInstance, scanRunningInstances(), EnsureInstanceResult, ensureInstances(), mockLauncher, resolveInstancePort() (+20 more)
+Cohesion: 0.09
+Nodes (19): wrapProgress(), AsyncOpOutcome, InternalRecord, OperationKind, OperationRecord, OperationRegistry, OperationStatus, ProgressEntry (+11 more)
 
 ### Community 19 - "instance-context.test / instance-readiness"
-Cohesion: 0.08
-Nodes (25): getConnectableIntervalMs(), getConnectableTimeoutMs(), InstanceReadinessTracker, readinessTracker, waitForConnectable(), WaitForConnectableOptions, WaitForConnectableResult, applySettleBarrier() (+17 more)
+Cohesion: 0.09
+Nodes (19): handleEnsureInstances(), handleListAccounts(), handleStartInstance(), handleStopInstance(), dismissErrors(), getErrors(), GetErrorsOutput, resolveAccountViaLauncher() (+11 more)
 
 ### Community 20 - "gaussianDelay / dismiss-feed-post"
-Cohesion: 0.11
-Nodes (21): humanizedScrollToByIndex(), clickNotInterested(), dismissFeedPost(), DismissFeedPostOutput, mockClient, waitForFeedLoad(), hideFeedAuthor(), HideFeedAuthorOutput (+13 more)
+Cohesion: 0.07
+Nodes (31): handleListCollections(), MOCK_COLLECTIONS, mockRepo(), setupSuccessPath(), handleQueryMessages(), __dirname, FIXTURE_ORIGIN, printConversationList() (+23 more)
 
 ### Community 21 - "package / scripts"
-Cohesion: 0.05
-Nodes (36): author, bin, lhremote-cli, bugs, dependencies, commander, @insoftex/lhremote-core, description (+28 more)
+Cohesion: 0.04
+Nodes (45): commander, author, bin, lhremote-cli, bugs, dependencies, commander, @insoftex/lhremote-core (+37 more)
 
 ### Community 22 - "query-messages.test / mockDb"
-Cohesion: 0.09
-Nodes (25): handleListCollections(), MOCK_COLLECTIONS, mockRepo(), setupSuccessPath(), MOCK_CHAT, MOCK_MESSAGE, MOCK_THREAD, mockRepo() (+17 more)
+Cohesion: 0.08
+Nodes (22): mapErrorToMcpResponse(), mcpError(), McpResult, ProgressCapableExtra, TextContent, registerCampaignAddAction(), MOCK_ACTION, registerCampaignCloneAction() (+14 more)
 
 ### Community 23 - "program / createProgram"
-Cohesion: 0.10
-Nodes (22): handleCampaignGet(), MOCK_RESULT, handleCampaignList(), handleCampaignListOrganizations(), MOCK_RESULT, MOCK_CAMPAIGNS, MOCK_RESULT, handleFindApp() (+14 more)
+Cohesion: 0.13
+Nodes (31): connection(), ConnectionFlags, fail(), handleCampaignIgnoreReply(), handleCampaignMoveOn(), handleCampaignPause(), handleCampaignPutBack(), handleCampaignResume() (+23 more)
 
 ### Community 24 - "Campaign List/Exclude & Errors"
-Cohesion: 0.10
-Nodes (20): CampaignExcludeRemoveInput, CampaignExcludeRemoveOutput, CampaignListPeopleInput, CampaignListPeopleOutput, CampaignMoveNextInput, CollectPeopleInput, dismissErrors(), DismissErrorsInput (+12 more)
+Cohesion: 0.03
+Nodes (165): PersonCampaignProgress, AddPeopleToCollectionInput, AddPeopleToCollectionOutput, BuildLinkedInUrlOutput, CampaignAddActionInput, CampaignAddActionOutput, CampaignCloneActionInput, CampaignCloneActionOutput (+157 more)
 
 ### Community 25 - "profile / profile.test"
-Cohesion: 0.12
-Nodes (22): VisitProfileOutput, CurrentPositionRow, EducationRow, EmailRow, ExternalIdRow, MiniProfileRow, PositionRow, ProfileRepository (+14 more)
+Cohesion: 0.06
+Nodes (41): ACTOR_HEADER_CAPTURE, ActorHeaderCapture, ActorHeaderShape, anchorItem(), AttrOp, AuthorFields, captureCache, CHIP_BEFORE_COMPANY_AUTHOR (+33 more)
 
 ### Community 26 - "discoverTargets / wait-for-logged-in-state"
-Cohesion: 0.12
-Nodes (26): retryInteraction(), hideFeedAuthorProfile(), HideFeedAuthorProfileOutput, HideFeedAuthorProfileSkip, HideFeedAuthorProfileSkipReason, HideFeedAuthorProfileSuccess, MUTE_CONFIRM_LABEL_PATTERNS, mockClient (+18 more)
+Cohesion: 0.10
+Nodes (60): resolveInstancePort(), getElementBoundsByIndex(), humanizedScrollToByIndex(), retryInteraction(), clickNotInterested(), dismissFeedPost(), capturePostUrl(), extractHashtags() (+52 more)
 
 ### Community 27 - "message / MessageRepository"
-Cohesion: 0.10
-Nodes (19): escapeLike(), CheckRepliesOutput, ScrapeMessagingHistoryOutput, ChatListRow, ChatParticipantRow, ChatRow, LastMessageRow, mapMessageRow() (+11 more)
+Cohesion: 0.09
+Nodes (29): AppService, closeBrowserViaCdp(), killProcesses(), showWindowsForPids(), waitForExit(), waitForInstanceShutdown(), assertDefined(), countByKey() (+21 more)
 
 ### Community 28 - "CampaignService / campaign-create"
-Cohesion: 0.10
-Nodes (6): checkReplies(), CheckRepliesInput, MOCK_CONVERSATIONS, MOCK_PROFILES, mockCampaignService, CampaignService
+Cohesion: 0.12
+Nodes (14): campaignResume(), checkReplies(), RunnerChangeOutput, runnerStart(), runnerStatus(), RunnerStatusOutput, runnerStop(), waitForRunner() (+6 more)
 
 ### Community 29 - "linkedin-reference / linkedin-url"
-Cohesion: 0.09
-Nodes (27): COMPANY_SIZES, CONNECTION_DEGREES, FUNCTION_BY_ID, FUNCTIONS, getFunctionById(), getIndustryById(), getLinkedInReferenceData(), getSeniorityById() (+19 more)
+Cohesion: 0.08
+Nodes (29): mcpRunCampaignOp(), actionId, campaignId, personIds, registerCampaignIgnoreReply(), actionId, campaignId, personIds (+21 more)
 
 ### Community 30 - "client / discovery"
-Cohesion: 0.16
-Nodes (11): EventListener, PendingRequest, MOCK_TARGETS, CDPConnectionError, CDPError, CDPEvaluationError, CDPTimeoutError, ChromiumInstance (+3 more)
+Cohesion: 0.08
+Nodes (23): acquireLauncherCDPLease(), gateScope, _gateTail, withLauncherCDPGate(), withLauncherQueue(), { connectMock, reconnectMock, disconnectMock, resolveLauncherPortMock }, MockLauncherService, EnsureInstanceResult (+15 more)
 
 ### Community 31 - "getStdout / resolvePersonIds"
-Cohesion: 0.13
-Nodes (12): handleCampaignExcludeAdd(), handleCampaignExcludeRemove(), handleCampaignMoveNext(), handleCampaignRemovePeople(), MOCK_RESULT, handleCampaignRetry(), handleCampaignStart(), MOCK_RESULT (+4 more)
+Cohesion: 0.08
+Nodes (26): KNOWN_DOM_VARIANTS, Author, buildElement(), Counts, ElementSpec, fakeComputedStyle(), fakeDocument(), fakeElement() (+18 more)
 
 ### Community 32 - "Project Conventions & Governance"
-Cohesion: 0.07
-Nodes (28): Commit Message Format Convention, Copyright and Attribution Policy, EspoCRM sync scripts, .graphifyignore Bundle Exclusion Policy, Insoftex (fork owner/publisher), lhserver (production LinkedHelper Windows host), Naming Conventions (files/classes/functions/constants), Oleksii PELYKH (upstream copyright holder) (+20 more)
+Cohesion: 0.11
+Nodes (20): Commit Message Format Convention, EspoCRM sync scripts, .graphifyignore Bundle Exclusion Policy, lhserver (production LinkedHelper Windows host), Naming Conventions (files/classes/functions/constants), lhremote Claude Instructions (CLAUDE.md), Task Tracking Conventions (Issues/Milestones/Labels), ADR-002: CDP-based automation via Electron (+12 more)
 
 ### Community 33 - "@insoftex/lhremote-mcp / @insoftex/lhremote-cli"
-Cohesion: 0.09
-Nodes (27): Development Notes, Installation, License, Usage, Commands, Create and run a campaign, Detect running LinkedHelper, @insoftex/lhremote-cli (+19 more)
+Cohesion: 0.20
+Nodes (10): Disclaimer, Ethical Use, Known Limitations, lhremote: LinkedHelper Automation Toolkit, Prerequisites, Purpose, Quick Start, User Responsibility (+2 more)
 
 ### Community 34 - "app / AppService"
-Cohesion: 0.11
-Nodes (18): AppService, AppServiceOptions, assertFileExists(), CdpVersionResponse, closeBrowserViaCdp(), fileExists(), getDefaultBinaryPath(), getWindowsBinaryPath() (+10 more)
+Cohesion: 0.07
+Nodes (16): handleCampaignAddAction(), MOCK_RESULT, handleCampaignErase(), MOCK_RESULT, handleCampaignExcludeList(), MOCK_RESULT, handleCampaignReorderActions(), MOCK_RESULT (+8 more)
 
 ### Community 35 - "source-type-registry / CollectionService"
-Cohesion: 0.13
-Nodes (13): CollectionService, mockEvaluateUI, mockNavigateLinkedIn, CollectionBusyError, CollectionError, detectSourceType(), SOURCE_TYPE_INTERNAL, SOURCE_TYPE_PATTERNS (+5 more)
+Cohesion: 0.17
+Nodes (34): CompletedProcess, case(), check(), main(), Path, AC1: age past the volatility budget -> non-zero exit, file named., AC2: everything inside its budget -> clean pass., AC3, first half: the check says how much it looked at. (+26 more)
 
 ### Community 36 - "getStderr / check-replies.test"
-Cohesion: 0.09
-Nodes (15): handleBuildUrl(), MOCK_RESULT, handleCheckReplies(), printReplies(), MOCK_CONVERSATIONS, MOCK_RESULT, handleFollowPerson(), MOCK_RESULT (+7 more)
+Cohesion: 0.11
+Nodes (29): ACTION_TYPE_INFOS, ACTION_TYPE_MAP, ActionCategory, ActionSettingsValidationIssue, ActionSettingsValidationResult, ActionType, ActionTypeCatalog, ActionTypeInfo (+21 more)
 
 ### Community 37 - "LauncherService / .ensureConnected"
-Cohesion: 0.15
-Nodes (5): LauncherService, CriticalErrorIssueData, DialogIssueData, InstanceIssue, PopupState
+Cohesion: 0.10
+Nodes (22): MOCK_TARGETS, findRunningInstanceForAccount(), isLinkedInTarget(), isUiTarget(), pidExists(), StartInstanceOutcome, startInstanceWithRecovery(), BOTH_TARGETS (+14 more)
 
 ### Community 38 - "CHANGELOG / 0.2.0 — 2026-02-16"
 Cohesion: 0.19
 Nodes (25): [0.1.0] — 2026-02-04, [0.2.1] — 2026-02-16, [0.2.2] — 2026-02-19, [0.3.0] — 2026-03-02, [0.4.0] — 2026-03-03, [0.6.0] — 2026-03-17, [0.7.0] — 2026-03-20, [0.8.0] — 2026-03-22 (+17 more)
 
 ### Community 39 - "listListeningTcpPorts / list-listening-ports"
-Cohesion: 0.13
-Nodes (16): mockedGatherRawProcesses, mockedInvalidateProcessCache, mockedIsCdpPort, mockedListListeningPorts, findCdpPort(), findDescendantPids(), findDescendantPidsFromList(), findPidListeningOn() (+8 more)
+Cohesion: 0.07
+Nodes (40): mockedGatherRawProcesses, mockedInvalidateProcessCache, mockedIsCdpPort, mockedListListeningPorts, gatherLhProcesses(), gatherOnce(), getCmdlineRetryDelayMs(), LH_BINARY_NAMES_LOWERCASE (+32 more)
 
 ### Community 40 - "errors / campaign-exclude-list"
-Cohesion: 0.14
-Nodes (12): ActionNotFoundError, CampaignNotFoundError, ChatNotFoundError, DatabaseError, DatabaseNotFoundError, ExcludeListNotFoundError, NoNextActionError, ProfileNotFoundError (+4 more)
+Cohesion: 0.09
+Nodes (15): mcpSuccess(), registerCheckReplies(), MOCK_CONVERSATIONS, registerHello(), registerImportPeopleFromCollection(), MOCK_RESULT, registerListAccounts(), registerListOrphans() (+7 more)
 
 ### Community 41 - "package / scripts"
-Cohesion: 0.08
-Nodes (24): author, bin, lhremote, bugs, dependencies, @insoftex/lhremote-cli, @insoftex/lhremote-mcp, description (+16 more)
+Cohesion: 0.04
+Nodes (46): author, bin, lhremote, bugs, dependencies, @insoftex/lhremote-cli, @insoftex/lhremote-mcp, description (+38 more)
 
 ### Community 42 - "CLI Command Reference Docs"
-Cohesion: 0.09
-Nodes (25): App Management, `build-linkedin-url`, Campaign Actions, `campaign-add-action`, `campaign-move-next`, `campaign-remove-action`, `campaign-reorder-actions`, `campaign-update-action` (+17 more)
+Cohesion: 0.29
+Nodes (7): Campaign Actions, `campaign-add-action`, `campaign-move-next`, `campaign-remove-action`, `campaign-reorder-actions`, `campaign-update-action`, `campaign-validate-action-settings`
 
 ### Community 43 - "CDPClient / get-feed.test"
 Cohesion: 0.11
-Nodes (3): CDPClient, createEvaluateMock(), setupMocks()
+Nodes (13): handleCampaignExcludeAdd(), handleCampaignExcludeRemove(), handleCampaignMoveNext(), handleCampaignRemovePeople(), MOCK_RESULT, handleCampaignRetry(), handleCampaignStart(), MOCK_RESULT (+5 more)
 
 ### Community 44 - "campaign-format / errorMessage"
-Cohesion: 0.17
-Nodes (16): CampaignDocument, CampaignDocumentAction, CampaignDocumentSettings, CampaignFormatError, extractCommonSettings(), getFiniteNumberField(), parseCampaignDocument(), parseCampaignJson() (+8 more)
+Cohesion: 0.13
+Nodes (7): DatabaseClient, mockedHomedir, PreparedStatement, FakeStatement, __dirname, FIXTURE_PATH, openFixture()
 
 ### Community 45 - "mock-helpers / campaign-exclude-list.test"
-Cohesion: 0.13
-Nodes (8): handleCampaignExcludeList(), MOCK_RESULT, handleListAccounts(), handleListWorkspaces(), SAMPLE_WORKSPACES, handleStartInstance(), handleStopInstance(), mockLauncher()
+Cohesion: 0.10
+Nodes (15): registerCheckStatus(), mockedCheckStatus, registerFindApp(), mockedFindApp, registerListLinkedInReferenceData(), registerQueryProfiles(), MOCK_SEARCH_RESULT, mockDb() (+7 more)
 
 ### Community 46 - "ConnectionOptions / CollectionListRepository"
-Cohesion: 0.13
-Nodes (7): addPeopleToCollection(), AddPeopleToCollectionInput, AddPeopleToCollectionOutput, deleteCollection(), DeleteCollectionInput, DeleteCollectionOutput, CollectionListRepository
+Cohesion: 0.08
+Nodes (18): RawDomPost, CARDS_WITHOUT_MENU_PROBE, fakeClient(), NO_CARDS_PROBE, SearchScrape, setupOperationMocks(), timingOutClient(), ADR-0007 (+10 more)
 
 ### Community 47 - "build-linkedin-url / url-templates"
-Cohesion: 0.24
-Nodes (17): buildLinkedInUrl(), BuildLinkedInUrlInput, BuildLinkedInUrlOutput, validateSourceType(), buildParameterisedUrl(), FIXED_URLS, getFixedUrl(), getParameterType() (+9 more)
+Cohesion: 0.08
+Nodes (27): ^build, LHREMOTE_E2E_COMMENT_URN, LHREMOTE_E2E_COMPANY_URL, LHREMOTE_E2E_PERSON_ID, LHREMOTE_E2E_POST_URL, LHREMOTE_E2E_PROFILE_URL, PLAYWRIGHT_BROWSERS_PATH, ^test:e2e (+19 more)
 
 ### Community 48 - "sn-url-builder / url-builder"
-Cohesion: 0.17
-Nodes (15): buildBooleanExpression(), isRawExpression(), quoteTerm(), BASIC_SEARCH_ONLY_FILTER_TYPES, buildSNSearchUrl(), encodeFilterValue(), encodeRestLiValue(), resolveKeywords() (+7 more)
+Cohesion: 0.07
+Nodes (27): 1. The binding invariant, 2026-09-02 — The reactions modal has a container tier; the surface set is three (#840), 2026-09-02 — The surface set is two: search results bound (#841), 2026-09-03 — A short reactor collection is reported, not raised (#874), 2026-09-03 — Search-results engagement counts are read anchored (#869), 2026-09-03 — The legacy detect anchor read the wrong attribute (#872), 2026-09-04 — The cause reaches the CLI and MCP text surfaces, and the attachment is pinned (#867, #883), 2026-09-08 — `get-post`'s counters are corroborated before its cardinal reads one (#951) (+19 more)
 
 ### Community 49 - "compilerOptions / tsconfig.base"
-Cohesion: 0.10
-Nodes (20): compilerOptions, declaration, declarationMap, exactOptionalPropertyTypes, forceConsistentCasingInFileNames, isolatedModules, lib, module (+12 more)
+Cohesion: 0.09
+Nodes (21): ES2024, compilerOptions, declaration, declarationMap, exactOptionalPropertyTypes, forceConsistentCasingInFileNames, isolatedModules, lib (+13 more)
 
 ### Community 50 - "DatabaseClient / client"
-Cohesion: 0.25
-Nodes (5): DatabaseClient, PreparedStatement, __dirname, FIXTURE_PATH, openFixture()
+Cohesion: 0.13
+Nodes (15): mapMessageRow(), MessageRepository, CheckRepliesOutput, ScrapeMessagingHistoryOutput, MOCK_PROFILES, MOCK_STATS, mockCampaignService, setupMocks() (+7 more)
 
 ### Community 51 - "Action Budget & Rate Limits"
-Cohesion: 0.13
-Nodes (13): ListCollectionsOutput, ACTION_TYPE_TO_LIMIT_TYPE, ActionBudgetRepository, ActionCountRow, DailyLimitRow, LimitTypeRow, createBudgetDb(), toSqliteLocalDate() (+5 more)
+Cohesion: 0.15
+Nodes (12): ActionNotFoundError, CampaignNotFoundError, DatabaseError, DatabaseNotFoundError, ExcludeListNotFoundError, NoNextActionError, ProfileNotFoundError, PreparedStatement (+4 more)
 
 ### Community 52 - "package / scripts"
-Cohesion: 0.11
-Nodes (18): author, dependencies, @insoftex/lhremote-cli, @insoftex/lhremote-core, @insoftex/lhremote-mcp, yaml, description, devDependencies (+10 more)
+Cohesion: 0.13
+Nodes (14): author, description, engines, node, license, name, private, scripts (+6 more)
 
 ### Community 53 - "status / findApp"
-Cohesion: 0.14
-Nodes (14): InstanceReadiness, resolveLauncherPort(), AccountInstanceStatus, checkStatus(), DatabaseStatus, InstanceReadinessEntry, LauncherStatus, StatusReport (+6 more)
+Cohesion: 0.08
+Nodes (23): 10. Open Questions, 11. Out of Scope, 12. Provenance (Definition-of-Ready gate), 1.1 Observation vs interpretation, 1.2 The problem is not the selectors, 1.3 Prevention over cure, 1. Problem Framing, 2. Appetite (+15 more)
 
 ### Community 54 - "HumanizedMouse / .vmEval"
-Cohesion: 0.14
-Nodes (10): HumanizedMouse, DismissFeedPostInput, GetFeedInput, GetPostEngagersInput, GetProfileActivityInput, HideFeedAuthorInput, HideFeedAuthorProfileInput, SearchPostsInput (+2 more)
+Cohesion: 0.17
+Nodes (17): Account-Ids(), Assert-RunnerIdle(), Base-Campaign(), Campaigns(), Compare-Campaigns(), Get-Runner(), Get-Snapshot(), Key() (+9 more)
 
 ### Community 55 - "ephemeral-campaign.test / MOCKACTIONS"
 Cohesion: 0.11
 Nodes (16): MOCK_ACTIONS, MOCK_CAMPAIGN, MOCK_PROFILE, MOCK_RESULT, mockCreateActionExcludeLists, mockDeleteCampaign, mockDismissInstancePopups, mockEvaluateUI (+8 more)
 
 ### Community 56 - "registerAllTools / server"
-Cohesion: 0.19
-Nodes (9): registerCampaignListOrganizations(), MOCK_RESULT, registerImportOrganizationsFromUrls(), MOCK_RESULT, registerAllTools(), createServer(), { name, version }, require (+1 more)
+Cohesion: 0.05
+Nodes (45): registerCampaignDelete(), DELETE_RESULT, registerCampaignExcludeList(), registerCampaignGet(), MOCK_ACTIONS, MOCK_CAMPAIGN, registerCampaignListOrganizations(), MOCK_RESULT (+37 more)
 
 ### Community 57 - "action-types / action-types.test"
-Cohesion: 0.24
-Nodes (13): ACTION_TYPE_INFOS, ACTION_TYPE_MAP, ActionCategory, ActionSettingsValidationIssue, ActionSettingsValidationResult, ActionType, ActionTypeCatalog, ActionTypeInfo (+5 more)
+Cohesion: 0.15
+Nodes (19): CurrentPositionRow, EducationRow, EmailRow, ExternalIdRow, formatDate(), MiniProfileRow, PositionRow, ProfileSearchRow (+11 more)
 
 ### Community 58 - "Instance Visibility: Process-Role Taxonomy and"
-Cohesion: 0.12
-Nodes (16): 1. Launcher (`role: "launcher"`), 2. Account-instance main process (`role: "instance"`), 3. Chromium helper children (`role: "helper-child"`), Allowlisted fields (safe to extract), Classification rules (applied in order), File locations, Identity fields on the instance command line, Instance Visibility: Process-Role Taxonomy and Identity Resolution (+8 more)
+Cohesion: 0.09
+Nodes (19): Acceptance evidence, Current known state, Gates, LHR-002 — Deploy 0.28.7 to lhserver, Required work, Acceptance evidence, Current known state, Gates (+11 more)
 
 ### Community 59 - "campaign-delete.test / campaign-delete"
-Cohesion: 0.13
-Nodes (6): registerCampaignDelete(), DELETE_RESULT, registerFindApp(), mockedFindApp, registerListLinkedInReferenceData(), registerResolveLinkedInEntity()
+Cohesion: 0.09
+Nodes (19): Acceptance evidence, Current known state, Gates, LHR-014 — Run the remaining Windows acceptance checks with LinkedHelper, Required work, Behavior changes to assess, Claude review request, Remaining validation before promotion (+11 more)
 
 ### Community 60 - "Instance Stability: Launcher Queue &"
 Cohesion: 0.13
@@ -560,107 +575,103 @@ Nodes (14): 1. Launcher Operation Queue (`launcher-queue.ts`), 2. Instance Readi
 
 ### Community 61 - "ADR-008: Launcher Queue and Instance"
 Cohesion: 0.14
-Nodes (13): ADR-008: Launcher Queue and Instance Readiness Model, Alternatives Considered, Consequences, Context, Debounce threshold instead of grace window, Decision, Per-operation mutex (lock per account), Persisted readiness store (SQLite or file) (+5 more)
+Nodes (7): CampaignExcludeListRepository, CampaignStatisticsRepository, CollectionSummary, campaignStopPeople(), ACTIONS, setupMocks(), ExcludeListEntry
 
 ### Community 62 - "ADR-009: Async Operation Model /"
-Cohesion: 0.14
-Nodes (14): ADR-009: Async Operation Model, Alternatives Considered, Consequences, Context, Decision, Longer grace window (30 s), Persistent operation store (SQLite), Queue depth visible in `list-operations` (+6 more)
+Cohesion: 0.13
+Nodes (12): Agent roles for insoftex-lhremote (automation toolkit for LinkedHelper, a LinkedIn automation app), Hosts, How a worker spec is composed, Rules for every role, Code reviewer — insoftex-lhremote, Implementer — insoftex-lhremote, Tester (lhserver E2E) — insoftex-lhremote, insoftex-lhremote — backlog index (+4 more)
 
 ### Community 63 - "InstanceService / monitor-collecting-saga"
-Cohesion: 0.18
-Nodes (8): MOCK_TARGETS, clientInstances, ClientMocks, clientsByTargetId, LINKEDIN_TARGET, mockedDiscoverTargets, UI_TARGET, CdpTarget
+Cohesion: 0.10
+Nodes (17): Acceptance evidence, Current known state, Gates, LHR-013 — lhserver: retire `~\p6-lhdb-copies` when the P6 tests end, Required work, Acceptance evidence, Current known state, Gates (+9 more)
 
 ### Community 64 - "Development / Contributing to lhremote"
-Cohesion: 0.14
-Nodes (13): Code of Conduct, Contributing to lhremote, Contributor License Agreement (CLA), Conventions, Development, E2E Tests, How to Agree, Prerequisites (+5 more)
+Cohesion: 0.13
+Nodes (4): anchorPairs(), FakeElement, makeDocument(), RunTag
 
 ### Community 65 - "update-command-readmes.mjs / replaceGeneratedSection"
 Cohesion: 0.15
 Nodes (10): checkOnly, cliCommands, cliProgramPath, cliReadmePath, mcpReadmePath, mcpTools, mcpToolsDir, replaceGeneratedSection() (+2 more)
 
 ### Community 66 - "MCP Trust Model / Security"
-Cohesion: 0.16
-Nodes (13): `allowRemote` Interaction, CDP Access Implications, Localhost Trust Boundary, MCP Trust Model, Prompt Injection Risk, Recommendations, Reporting a Vulnerability, Security Model (+5 more)
+Cohesion: 0.22
+Nodes (9): MCP Agent Capabilities Guide, LinkedIn Entity Resolution, App Management, Common Parameters, `find-app`, `launch-app`, MCP Tools, `quit-app` (+1 more)
 
 ### Community 67 - "gather-raw-processes / gather-raw-processes.test"
-Cohesion: 0.22
-Nodes (8): execFileAsync, gatherRawProcesses(), gatherRawProcessesFresh(), getCacheTtlMs(), queryWin32CommandLines(), RawProcess, mockedExecFile, mockedPsList
+Cohesion: 0.12
+Nodes (17): 2026-04-29 — Company-page coverage (`navigateToCompany`), 2026-05-05 — Diagnostic directory layout (TOCTOU mitigation), 2026-09-01 — Diagnostic capture is no longer timeout-only, 2026-09-02 — The reactions-modal bundle carries `variantDetection` too (#840), 2026-09-04 — The post-detail bundle's anchor readings come from the registry (#853), 2026-09-04 — The search-results surface captures too (#870), 2026-09-05 — `getPostStats` captures at its two extraction-failure branches (#890), 2026-09-06 — `getPostEngagers` captures at its reactions-trigger ambiguity branch (#911) (+9 more)
 
 ### Community 68 - "CI/Release Version Sync"
 Cohesion: 0.18
 Nodes (13): CI Workflow (ci.yml), Monorepo Infrastructure (pnpm workspace, 5 packages), .claude-plugin/marketplace.json plugins[0].version field, .claude-plugin/plugin.json version field, Release Workflow (release.yml), Cross-File Version Synchronization Policy, Single-Developer Direct-to-Main Workflow Policy, .github/actions/setup/action.yml (composite setup action) (+5 more)
 
 ### Community 69 - "discoverAllDatabases / discovery.integration.test"
-Cohesion: 0.24
-Nodes (8): buildDbPath(), discoverAllDatabases(), discoverDatabase(), getBaseDirectory(), mockedHomedir, mockedExistsSync, mockedHomedir, mockedReaddirSync
+Cohesion: 0.26
+Nodes (9): handleCampaignListOrganizations(), MOCK_RESULT, handleCampaignListPeople(), handleImportOrganizationsFromUrls(), MOCK_RESULT, handleImportPeopleFromUrls(), MOCK_RESULT, parseUrls() (+1 more)
 
 ### Community 70 - "import-people-from-urls / handleImportPeopleFromUrls"
-Cohesion: 0.31
-Nodes (8): handleCampaignListPeople(), MOCK_RESULT, handleImportPeopleFromUrls(), parseUrls(), readUrlsFile(), MOCK_RESULT, parseUrls(), readUrlsFile()
+Cohesion: 0.21
+Nodes (16): cliVersion(), deploy(), detach(), git(), install, installWrappers(), isLink(), live (+8 more)
 
 ### Community 71 - "ADR-007: Profile and Company Page"
-Cohesion: 0.17
-Nodes (11): 2026-04-29 — Company-page coverage (`navigateToCompany`), 2026-05-05 — Diagnostic directory layout (TOCTOU mitigation), ADR-007: Profile and Company Page Readiness Selector Strategy, Alternatives considered, Amendments, Consequences, Context, Decision (+3 more)
+Cohesion: 0.12
+Nodes (12): client, CORE_DIST, HarvestExit, HERE, LABEL_COMMENT, LABEL_HTML, labelIdx, ADR-0004 (+4 more)
 
 ### Community 72 - "Profile Navigation Diagnostics"
-Cohesion: 0.21
-Nodes (12): CDPTimeoutError, Timeout Diagnostics Capture Mechanism, LHREMOTE_CAPTURE_DIAGNOSTICS env flag, navigateToProfile (operation), TOCTOU (time-of-check to time-of-use) safety, waitForElement (CDP wait helper), waitForPostLoad (operation), ADR-005: Error hierarchy design (+4 more)
+Cohesion: 0.14
+Nodes (18): assertDefined (E2E helper), CDPTimeoutError, Timeout Diagnostics Capture Mechanism, forceStopInstance (E2E helper), getE2EPersonId (E2E helper), LHREMOTE_CAPTURE_DIAGNOSTICS env flag, navigateToProfile (operation), resolveAccountId (E2E helper) (+10 more)
 
 ### Community 73 - "Async Operations / Management tools"
-Cohesion: 0.17
-Nodes (11): Async Operations, `cancel-operation`, `get-operation`, How it works, `list-operations`, Management tools, MCP progress and cancellation, Operation lifecycle (+3 more)
+Cohesion: 0.12
+Nodes (12): Acceptance evidence, Current known state, Gates, LHR-010 — Check MCP client entries on both Windows hosts and fix the stale doc line, Required work, Acceptance evidence, Current known state, Gates (+4 more)
 
 ### Community 74 - "lhremote MCP — Tool Surface"
-Cohesion: 0.17
-Nodes (12): Action Type Reference, Building LinkedIn Search URLs, Common Pitfalls, Diagnostic Recipes, Error Patterns, lhremote MCP — Tool Surface & Workflow Guide, Parameter Conventions, Prerequisites (+4 more)
+Cohesion: 0.13
+Nodes (10): Acceptance evidence, Current known state, Gates, LHR-021 — Fix counter parsing for other languages and abbreviated counts, Required work, Acceptance evidence, Current known state, Gates (+2 more)
 
 ### Community 75 - "Campaigns / campaign-clone-action"
 Cohesion: 0.17
 Nodes (12): `campaign-clone-action`, `campaign-create`, `campaign-delete`, `campaign-erase`, `campaign-export`, `campaign-get`, `campaign-retry`, `campaign-start` (+4 more)
 
-### Community 76 - "ADR-001: Monorepo Package Structure /"
-Cohesion: 0.18
-Nodes (10): ADR-001: Monorepo Package Structure, Alternatives Considered, Consequences, Context, Decision, Separate repositories, Single package, Status (+2 more)
-
 ### Community 77 - "ADR-002: CDP-Based Automation via Electron"
-Cohesion: 0.18
-Nodes (10): ADR-002: CDP-Based Automation via Electron Remote Debugging, Alternatives Considered, Consequences, Context, Decision, Electron IPC via preload injection, File-based IPC (named pipes, Unix sockets), HTTP API wrapper (+2 more)
+Cohesion: 0.21
+Nodes (15): a11yPostItem(), actorPostItem(), bareFields(), el(), feed(), hiddenBare(), hiddenBareBesideEmptyRuns(), hiddenBareBesideRun() (+7 more)
 
 ### Community 78 - "ADR-004: Three-Tier Testing Strategy /"
-Cohesion: 0.18
-Nodes (10): ADR-004: Three-Tier Testing Strategy, Alternatives Considered, Consequences, Context, Decision, Docker-based LinkedHelper for CI, Record/replay for CDP interactions, Separate test directories (+2 more)
+Cohesion: 0.14
+Nodes (14): 11. Quality Requirements, 12. Feasibility Summary (Phase 4.1), 13. Risk Register (Phase 4.2), 14. Risks and Open Questions, 15. Rollout, 16. Requirement-to-Track Coverage Matrix (forward), 16b. Element-to-Requirement Backward-Coverage Matrix, 17. Glossary (+6 more)
 
 ### Community 79 - "ADR-005: Error Hierarchy Design /"
-Cohesion: 0.18
-Nodes (10): ADR-005: Error Hierarchy Design, Alternatives Considered, Consequences, Context, Decision, Error codes (string/numeric) on a single error class, No custom errors, Result types (discriminated unions) (+2 more)
+Cohesion: 0.14
+Nodes (13): MOCK_ACTIONS, MOCK_CAMPAIGN, MOCK_RESULTS, MOCK_SUMMARIES, mockAddAction, mockCreateActionExcludeLists, mockEvaluateUI, mockFixIsValid (+5 more)
 
 ### Community 80 - "Workflow Patterns / Campaign Action"
-Cohesion: 0.18
-Nodes (11): Campaign Action Chain Management, Campaign Creation & Execution, Collection Workflow (primary targeting), Data Queries (instance required, no campaign), Discovery Flow, Instance Connectability & Stability, Instance Lifecycle, Lists Management (+3 more)
+Cohesion: 0.15
+Nodes (13): 2026-09-05 — Enumeration realigned with the code; `ExtractionTimeoutError` widened (#849), ADR-005: Error Hierarchy Design, Alternatives Considered, Amendments, Consequences, Context, Decision, Error codes (string/numeric) on a single error class (+5 more)
 
 ### Community 81 - "LinkedIn Search URL Construction /"
 Cohesion: 0.18
-Nodes (11): Basic Search Keys, Basic Search (`/search/results/people/`), Fixed URLs (no params needed), LinkedIn Search URL Construction, Parameterized Templates, Rich Builders (filter support), Sales Navigator (`/sales/search/people`), SN Filter Types (+3 more)
+Nodes (9): ChatNotFoundError, escapeLike(), ChatListRow, ChatParticipantRow, ChatRow, LastMessageRow, MessageRow, MessageSinceRow (+1 more)
 
 ### Community 82 - "package / engines"
-Cohesion: 0.18
-Nodes (10): author, bugs, description, engines, node, files, homepage, license (+2 more)
+Cohesion: 0.20
+Nodes (9): author, bugs, description, engines, node, homepage, license, name (+1 more)
 
 ### Community 83 - "SKILL / CDP Automation via"
-Cohesion: 0.24
-Nodes (9): CDP Port Discovery via Process Enumeration, Instance Identity Resolution, Orphan Process Detection, Process-Role Taxonomy (Launcher/Instance/Helper), CDP Connection Model (Two-Socket Pattern), lhremote Error Patterns Reference, Insoftex Campaign Name Prefix Convention, isDraft/Commit Reality (+1 more)
+Cohesion: 0.25
+Nodes (9): CDP Automation via Electron Remote Debugging, CDPClient Custom Client, CDP Port Discovery via Process Enumeration, Instance Identity Resolution, Orphan Process Detection, Process-Role Taxonomy (Launcher/Instance/Helper), CDP Connection Model (Two-Socket Pattern), Near-Term Priorities (+1 more)
 
 ### Community 84 - "ADR-003: SQLite Database Access via"
-Cohesion: 0.20
-Nodes (9): ADR-003: SQLite Database Access via Direct File System, Alternatives Considered, Consequences, Context, Custom HTTP wrapper service, Decision, ORM / query builder, Query via CDP Runtime.evaluate (+1 more)
+Cohesion: 0.24
+Nodes (11): date, annotate(), classify(), count_of(), main(), parse_frontmatter(), Path, Grade one entry's frontmatter, returning (severity, human detail).      Severity (+3 more)
 
 ### Community 85 - "Packaging — lhremote .mcpb extension"
-Cohesion: 0.20
-Nodes (9): Manifest notes, Packaging — lhremote `.mcpb` extension, Prerequisites, Quick rebuild checklist, Step 1 — Rebuild the server bundle, Step 2 — Copy the bundle into the staging directory, Step 3 — Pack the `.mcpb` file, Step 4 — Install and restart Claude Desktop (+1 more)
+Cohesion: 0.17
+Nodes (12): 1. Windows omitted live TCP listeners, 2. Direct account startup omitted modern version selection, 3. Client and deployment versions differed, Confirmed causes and fixes, Data and configuration boundary, Deployment and client follow-up, Final automated results, Final live verification (+4 more)
 
 ### Community 86 - "resolve-linkedin-entity / resolveLinkedInEntity"
-Cohesion: 0.29
-Nodes (8): parsePublicTypeaheadResponse(), PUBLIC_TYPEAHEAD_TYPE, PublicTypeaheadEntry, resolveLinkedInEntity(), ResolveLinkedInEntityInput, ResolveLinkedInEntityOutput, EntityMatch, EntityType
+Cohesion: 0.18
+Nodes (7): captureWith(), DetectReading, DIAGNOSTIC_PROBE, makeClient(), NO_DETECTION, RE_RENDERED, ADR-0011
 
 ### Community 87 - "Feed & Posts / comment-on-post"
 Cohesion: 0.20
@@ -671,28 +682,28 @@ Cohesion: 0.20
 Nodes (10): `endorse-skills`, `enrich-profile`, `follow-person`, `like-person-posts`, LinkedIn Actions, `message-person`, `remove-connection`, `send-inmail` (+2 more)
 
 ### Community 89 - "query-messages.test / query-messages"
-Cohesion: 0.24
-Nodes (6): __dirname, FIXTURE_ORIGIN, registerQueryMessages(), MOCK_CHAT, MOCK_MESSAGE, MOCK_THREAD
+Cohesion: 0.26
+Nodes (8): collectPeople(), setupMocks(), MOCK_PROFILE, mockExecute, mockInstance, setupMocks(), visitProfile(), waitForLoggedInState()
 
 ### Community 90 - "ADR-006: Operations Layer / Alternatives"
-Cohesion: 0.22
-Nodes (8): ADR-006: Operations Layer, Alternatives Considered, Consequences, Context, Decision, Keep duplication in handlers, Put orchestration in services, Status
+Cohesion: 0.17
+Nodes (11): compilerOptions, composite, outDir, rootDir, exclude, extends, include, **/*.e2e.test.ts (+3 more)
 
 ### Community 91 - "Key Exports / Action Catalog"
-Cohesion: 0.22
-Nodes (9): Action Catalog, Campaign Formats, CDP, Constants & Utilities, Data Access, Error Types, Key Exports, Operations (+1 more)
+Cohesion: 0.17
+Nodes (11): author, bin, lhremote-mcp, bugs, description, engines, node, homepage (+3 more)
 
 ### Community 92 - "Development Specification / App Lifecycle"
 Cohesion: 0.22
 Nodes (8): App Lifecycle Requirements, Development Specification, Documentation, Error Handling, Process Discovery, Runtime Architecture, Testing, Windows Visibility
 
 ### Community 93 - "tsconfig / compilerOptions"
-Cohesion: 0.22
-Nodes (8): compilerOptions, composite, outDir, rootDir, exclude, extends, include, references
+Cohesion: 0.17
+Nodes (10): { Client }, cliPackage, coreIndex, corePackage, entrypoint, require, stage, { StdioClientTransport } (+2 more)
 
 ### Community 94 - "resolveAccount / account-resolution"
-Cohesion: 0.28
-Nodes (5): campaignList(), CampaignListInput, CampaignListOutput, MOCK_CAMPAIGNS, CampaignSummary
+Cohesion: 0.18
+Nodes (10): ADR-001: Monorepo Package Structure, Alternatives Considered, Consequences, Context, Decision, Separate repositories, Single package, Status (+2 more)
 
 ### Community 95 - "instance-detection.regression.test / setupSixInstancesLauncherDown"
 Cohesion: 0.31
@@ -706,85 +717,93 @@ Nodes (9): Application binary not found, Database not found, Instance initializa
 Cohesion: 0.22
 Nodes (9): `campaign-exclude-add`, `campaign-exclude-list`, `campaign-exclude-remove`, `campaign-import-from-source-url`, `campaign-list-people`, `campaign-remove-people`, Campaign Targeting, `collect-people` (+1 more)
 
+### Community 98 - "CampaignExcludeListRepository / .resolveExcludeListContext"
+Cohesion: 0.18
+Nodes (9): Design Brief: LinkedIn DOM Variant Tolerance and Fail-Loud Extraction, Design Tracks, Full Design, Key Decisions, Open Questions, Problem, Resolved this round, Status (+1 more)
+
 ### Community 99 - "server / repository"
 Cohesion: 0.22
 Nodes (8): description, name, packages, repository, source, url, $schema, version
 
 ### Community 100 - "query-profile.test / query-profile"
-Cohesion: 0.31
-Nodes (6): registerQueryProfile(), MOCK_PROFILE, MOCK_PROFILE_WITH_POSITIONS, mockDb(), mockRepo(), setupSuccessPath()
+Cohesion: 0.29
+Nodes (5): lastResortMessage(), render(), report(), runProgram(), runProgramBin()
 
 ### Community 101 - "E2E Testing Strategy & Helpers"
-Cohesion: 0.29
-Nodes (8): assertDefined (E2E helper), forceStopInstance (E2E helper), getE2EPersonId (E2E helper), resolveAccountId (E2E helper), Three-Tier Testing Strategy, ADR-004: Three-tier testing strategy, launch-chromium.ts (Chromium lifecycle test helper), packages/e2e/ (E2E test package)
+Cohesion: 0.18
+Nodes (10): compilerOptions, composite, outDir, rootDir, exclude, extends, include, **/*.e2e.test.ts (+2 more)
 
 ### Community 102 - "tsconfig / compilerOptions"
-Cohesion: 0.25
-Nodes (7): compilerOptions, composite, outDir, rootDir, extends, include, references
+Cohesion: 0.22
+Nodes (6): blockCall(), blocked, callSite(), isNetworkTier(), NETWORK_TIER_SUFFIXES, ADR-0004
 
 ### Community 103 - "tsconfig / compilerOptions"
-Cohesion: 0.25
-Nodes (7): compilerOptions, composite, outDir, rootDir, exclude, extends, include
+Cohesion: 0.20
+Nodes (9): ADR-006: Operations Layer, Alternatives Considered, Consequences, Context, Decision, Keep duplication in handlers, Put orchestration in services, Status (+1 more)
 
 ### Community 104 - "devDependencies / entryPoints"
-Cohesion: 0.25
-Nodes (8): readme, devDependencies, eslint, playwright-core, typedoc, @types/node, typescript, vitest
+Cohesion: 0.15
+Nodes (13): devDependencies, eslint, playwright-core, typedoc, @types/node, typescript, vitest, eslint (+5 more)
 
 ### Community 105 - "query-messages / handleQueryMessages"
-Cohesion: 0.39
-Nodes (6): handleQueryMessages(), __dirname, FIXTURE_ORIGIN, printConversationList(), printSearchResults(), printThread()
+Cohesion: 0.20
+Nodes (9): Artifacts, Corrections made during scoping, Key decisions, Open, non-blocking, Scope Brief: LinkedIn DOM Variant Tolerance, Start here, The two structural defects, What the investigation actually found (+1 more)
 
 ### Community 106 - "tsconfig / compilerOptions"
-Cohesion: 0.25
-Nodes (7): compilerOptions, composite, outDir, rootDir, extends, include, references
+Cohesion: 0.20
+Nodes (9): compilerOptions, composite, outDir, rootDir, extends, include, src, ../../tsconfig.base.json (+1 more)
 
 ### Community 107 - "tsconfig / compilerOptions"
-Cohesion: 0.25
-Nodes (7): compilerOptions, composite, outDir, rootDir, extends, include, references
+Cohesion: 0.31
+Nodes (7): buildDbPath(), discoverAllDatabases(), discoverDatabase(), getBaseDirectory(), mockedExistsSync, mockedHomedir, mockedReaddirSync
 
 ### Community 108 - "campaign-clone-action / campaign-clone-action.test"
-Cohesion: 0.29
-Nodes (5): campaignCloneAction(), CampaignCloneActionInput, CampaignCloneActionOutput, CLONED_ACTION, SOURCE_ACTION
+Cohesion: 0.20
+Nodes (9): compilerOptions, composite, outDir, rootDir, extends, include, src, ../../tsconfig.base.json (+1 more)
 
 ### Community 109 - "scrape-messaging-history / scrape-messaging-history.test"
-Cohesion: 0.29
-Nodes (5): scrapeMessagingHistory(), ScrapeMessagingHistoryInput, MOCK_PROFILES, MOCK_STATS, mockCampaignService
+Cohesion: 0.20
+Nodes (9): compilerOptions, composite, outDir, rootDir, extends, include, src, ../../tsconfig.base.json (+1 more)
+
+### Community 110 - "app.test / MockWebSocket"
+Cohesion: 0.25
+Nodes (5): handleCampaignList(), MOCK_CAMPAIGNS, MOCK_RESULT, handleCampaignUpdateAction(), MOCK_RESULT
 
 ### Community 111 - "query-profiles-bulk.test / query-profiles-bulk"
-Cohesion: 0.32
-Nodes (6): registerQueryProfilesBulk(), mockDb(), PROFILE_BOB, PROFILE_JANE, PROFILE_JANE_WITH_POSITIONS, setupSuccessPath()
-
-### Community 112 - "SKILL / CDP Automation via"
-Cohesion: 0.29
-Nodes (6): CDP Automation via Electron Remote Debugging, CDPClient Custom Client, Latest Release: v0.8.0, Near-Term Priorities, Out of Scope (Near-Term), Roadmap
+Cohesion: 0.56
+Nodes (3): ProfileRepository, Profile, ProfileFindOptions
 
 ### Community 113 - "009-async-operation-model / Async Operations Documentation"
-Cohesion: 0.38
-Nodes (6): AbortSignal Threading, Grace Window (2s), OperationRegistry, runAsyncOp Dispatcher, Single-Writer Semantics, Async Operations Documentation
+Cohesion: 0.50
+Nodes (4): Grace Window (2s), OperationRegistry, runAsyncOp Dispatcher, Async Operations Documentation
+
+### Community 114 - "MockWebSocket / .emit"
+Cohesion: 0.22
+Nodes (8): entryPoints, excludeInternal, excludePrivate, name, out, readme, $schema, src/index.ts
 
 ### Community 115 - "typedoc / excludeInternal"
-Cohesion: 0.29
-Nodes (6): entryPoints, excludeInternal, excludePrivate, name, out, $schema
+Cohesion: 0.22
+Nodes (9): dependencies, @insoftex/lhremote-cli, @insoftex/lhremote-core, @insoftex/lhremote-mcp, yaml, @insoftex/lhremote-cli, @insoftex/lhremote-core, @insoftex/lhremote-mcp (+1 more)
 
 ### Community 116 - "Copilot Review Instructions — lhremote"
 Cohesion: 0.29
 Nodes (6): Code Patterns, Commit Message Format, Copilot Review Instructions — lhremote, Naming Conventions, Project Structure, What to Flag
 
 ### Community 117 - "Instance & Account Visibility /"
-Cohesion: 0.29
-Nodes (7): `check-status` — authoritative running state, `find-app` — process/role view, Identity resolution, Instance & Account Visibility, Process model (how lhremote classifies LH processes), Public (No Auth) — Primary, Voyager (Session Auth via CDP) — Fallback + SCHOOL
+Cohesion: 0.22
+Nodes (9): devDependencies, eslint, @types/node, typescript, vitest, eslint, @types/node, typescript (+1 more)
 
 ### Community 118 - "resolveAccount / account-resolution"
-Cohesion: 0.33
-Nodes (4): campaignStatistics(), CampaignStatisticsInput, CampaignStatisticsOutput, MOCK_STATISTICS
+Cohesion: 0.22
+Nodes (9): devDependencies, eslint, @types/node, typescript, vitest, eslint, @types/node, typescript (+1 more)
 
 ### Community 119 - "resolveAccount / account-resolution"
-Cohesion: 0.33
-Nodes (4): campaignUpdate(), CampaignUpdateInput, CampaignUpdateOutput, MOCK_UPDATED_CAMPAIGN
+Cohesion: 0.31
+Nodes (6): registerQueryProfile(), MOCK_PROFILE, MOCK_PROFILE_WITH_POSITIONS, mockDb(), mockRepo(), setupSuccessPath()
 
 ### Community 120 - "resolveAccount / account-resolution"
-Cohesion: 0.33
-Nodes (4): campaignUpdateAction(), CampaignUpdateActionInput, CampaignUpdateActionOutput, MOCK_ACTION
+Cohesion: 0.25
+Nodes (6): DevOps (release and Windows deploy) — insoftex-lhremote, Acceptance evidence, Current known state, Gates, LHR-001 — Decide and document the real release and deploy path, Required work
 
 ### Community 121 - "scripts / build"
 Cohesion: 0.29
@@ -794,73 +813,69 @@ Nodes (7): scripts, build, dev, docs, lint, test, test:e2e
 Cohesion: 0.29
 Nodes (7): `add-people-to-collection`, Collections, `create-collection`, `delete-collection`, `import-people-from-collection`, `list-collections`, `remove-people-from-collection`
 
-### Community 124 - "collection-spike.e2e.test / probeExpression"
-Cohesion: 0.38
-Nodes (4): cancelExecution(), findings, getRunnerState(), probeExpression()
+### Community 123 - "campaign-statistics / CampaignStatisticsRepository"
+Cohesion: 0.29
+Nodes (6): ACTION_TYPE_TO_LIMIT_TYPE, ActionCountRow, DailyLimitRow, LimitTypeRow, createBudgetDb(), localDate()
 
-### Community 125 - "build-linkedin-url / build-linkedin-url.test"
-Cohesion: 0.33
+### Community 124 - "collection-spike.e2e.test / probeExpression"
+Cohesion: 0.29
 Nodes (4): booleanExpressionSchema, registerBuildLinkedInUrl(), snFilterSchema, snFilterValueSchema
 
+### Community 125 - "build-linkedin-url / build-linkedin-url.test"
+Cohesion: 0.32
+Nodes (6): registerQueryProfilesBulk(), mockDb(), PROFILE_BOB, PROFILE_JANE, PROFILE_JANE_WITH_POSITIONS, setupSuccessPath()
+
 ### Community 126 - "query-profiles.test / query-profiles"
-Cohesion: 0.43
-Nodes (5): registerQueryProfiles(), MOCK_SEARCH_RESULT, mockDb(), mockRepo(), setupSuccessPath()
+Cohesion: 0.38
+Nodes (6): ADR-0005, causeOf(), elide(), isError(), ownText(), ADR-0008
 
 ### Community 127 - "Test Review Instructions / Three-Tier"
-Cohesion: 0.33
-Nodes (5): Chromium Management via Playwright-Core, Three-Tier Testing Strategy ADR, Rules, Three-Tier Testing Model, Test Review Instructions
+Cohesion: 0.67
+Nodes (3): Chromium Management via Playwright-Core, Three-Tier Testing Strategy ADR, Test Review Instructions
 
 ### Community 128 - "MCP Agent Capabilities / MCP"
-Cohesion: 0.33
-Nodes (6): Action Settings Safety, Current Boundaries, MCP Agent Capabilities, Recommended Workflow, Source URL Imports, MCP Agent Capabilities Guide
+Cohesion: 0.29
+Nodes (7): 10.1 Goals and Risk Surface — Google ACC, 10.2 Pyramid composition, 10.3 Pre-authored oracle (CON-2), 10.4 Test data strategy — the fixture set, 10.5 Quality gates, 10.6 AI-augmented testing, 10. Master Test Plan (Testing Architecture track)
 
 ### Community 129 - "CI Workflow / Codecov Coverage"
 Cohesion: 0.33
 Nodes (6): CI Workflow, Codecov Coverage Upload, Composite Setup Action, Cross-Platform Build Test Matrix, GitHub Pages Publication, Pandoc Documentation Builder
 
 ### Community 130 - "add-people-to-collection.test / add-people-to-collection"
-Cohesion: 0.53
-Nodes (3): handleAddPeopleToCollection(), parsePersonIds(), readPersonIdsFile()
+Cohesion: 0.29
+Nodes (7): Access to private data, Auto-start, Install and update, MCP clients, Not yet compliant (2026-11-27), Owners, Windows host layout (lhserver, minis01)
 
 ### Community 131 - "remove-people-from-collection.test / remove-people-from-collection"
-Cohesion: 0.53
-Nodes (4): handleRemovePeopleFromCollection(), parsePersonIds(), readPersonIdsFile(), MOCK_RESULT
+Cohesion: 0.29
+Nodes (7): @modelcontextprotocol/sdk, dependencies, @insoftex/lhremote-core, @modelcontextprotocol/sdk, zod, @insoftex/lhremote-core, zod
 
 ### Community 132 - "scrape-messaging-history.test / scrape-messaging-history"
-Cohesion: 0.47
-Nodes (4): handleScrapeMessagingHistory(), printStats(), MOCK_RESULT, MOCK_STATS
-
-### Community 133 - "visit-profile.test / visit-profile"
-Cohesion: 0.47
-Nodes (4): handleVisitProfile(), printProfile(), MOCK_PROFILE, MOCK_RESULT
+Cohesion: 0.29
+Nodes (7): Commands, Programmatic Usage, Query results, Exports, @insoftex/lhremote-mcp, Registered Tools, Usage with Claude Desktop
 
 ### Community 134 - "Reference Data Embeddable Constants /"
-Cohesion: 0.33
-Nodes (6): Company Size Ranges (Code: Range), Connection Degrees (Code: Meaning), Industries, Job Functions, Reference Data (Embeddable Constants), Seniority Levels (ID: Name)
-
-### Community 135 - "CDPClient / get-feed.test"
-Cohesion: 0.40
-Nodes (4): extractHashtags(), parseTimestamp(), createEvaluateMock(), setupMocks()
+Cohesion: 0.29
+Nodes (6): LinkedIn DOM fixtures, No network, Not captured, and why, Privacy, The fixtures, What is faithful, and what is fake
 
 ### Community 136 - "TypeScript base configuration / cli"
 Cohesion: 0.80
 Nodes (6): cli TypeScript configuration, core TypeScript configuration, e2e TypeScript configuration, lhremote TypeScript configuration, mcp TypeScript configuration, TypeScript base configuration
 
 ### Community 137 - "dependencies / devtools-protocol"
-Cohesion: 0.33
-Nodes (6): dependencies, devtools-protocol, get-port, pid-port, ps-list, yaml
+Cohesion: 0.18
+Nodes (11): devtools-protocol, get-port, dependencies, devtools-protocol, get-port, pid-port, ps-list, yaml (+3 more)
 
 ### Community 138 - "./testing / import"
-Cohesion: 0.33
-Nodes (6): exports, ./testing, import, import, types, types
+Cohesion: 0.50
+Nodes (4): exports, ./testing, import, types
 
 ### Community 139 - "package / scripts"
-Cohesion: 0.33
-Nodes (6): scripts, build, lint, test, test:e2e, test:e2e:file
+Cohesion: 0.38
+Nodes (4): cancelExecution(), findings, getRunnerState(), probeExpression()
 
 ### Community 140 - "package / scripts"
-Cohesion: 0.33
-Nodes (6): scripts, build, dev, lint, prepack, test
+Cohesion: 0.29
+Nodes (7): `check-replies`, Profiles & Messaging, `query-messages`, `query-profile`, `query-profiles`, `query-profiles-bulk`, `scrape-messaging-history`
 
 ### Community 141 - "MCP Tools / CLI Usage"
 Cohesion: 0.33
@@ -871,56 +886,56 @@ Cohesion: 0.33
 Nodes (6): CLI Command Surface, Copyright And Attribution Policy, Instance Stability Model, LinkedHelper Automation Toolkit, MCP Tool Surface, Version Manifest Synchronization
 
 ### Community 143 - "Utilities / describe-actions"
+Cohesion: 0.18
+Nodes (11): `build-linkedin-url`, CLI Usage, `describe-actions`, `dismiss-errors`, `get-action-budget`, `get-errors`, `get-throttle-status`, LinkedIn Search & Reference (+3 more)
+
+### Community 144 - "acquire-launcher.test / MockLauncherService"
 Cohesion: 0.33
-Nodes (6): `describe-actions`, `dismiss-errors`, `get-action-budget`, `get-errors`, `get-throttle-status`, Utilities
+Nodes (5): Acceptance evidence, Current known state, Gates, LHR-005 — Verify `campaign-pause` against a person in a Waiter, Required work
 
 ### Community 145 - "launcher / get-errors"
-Cohesion: 0.60
-Nodes (4): InstanceInfo, InstanceStatus, StartInstanceParams, StartInstanceResult
+Cohesion: 0.33
+Nodes (5): Acceptance evidence, Current known state, Gates, LHR-006 — Verify a moved-on person runs after resuming a self-paused campaign, Required work
 
 ### Community 146 - "campaign-delete.test / campaign-delete"
-Cohesion: 0.50
-Nodes (3): handleCampaignDelete(), MOCK_HARD_RESULT, MOCK_RESULT
+Cohesion: 0.33
+Nodes (5): Acceptance evidence, Current known state, Gates, LHR-007 — Verify a Stand by campaign runs people added later, Required work
 
 ### Community 147 - "campaign-export.test / campaign-export"
-Cohesion: 0.50
-Nodes (3): handleCampaignExport(), MOCK_JSON_RESULT, MOCK_YAML_RESULT
+Cohesion: 0.33
+Nodes (5): Acceptance evidence, Current known state, Gates, LHR-008 — Verify `campaign-ignore-reply` and its Replied list number, Required work
 
 ### Community 148 - "campaign-statistics.test / campaign-statistics"
-Cohesion: 0.50
-Nodes (3): handleCampaignStatistics(), MOCK_ACTION, MOCK_RESULT
+Cohesion: 0.33
+Nodes (5): Acceptance evidence, Current known state, Gates, LHR-009 — Verify the `campaign-put-back` call, Required work
 
 ### Community 149 - "campaign-status.test / campaign-status"
-Cohesion: 0.50
-Nodes (3): handleCampaignStatus(), MOCK_RESULTS, MOCK_STATUS_RESULT
+Cohesion: 0.33
+Nodes (5): Acceptance evidence, Current known state, Gates, LHR-011 — lhserver: remove the pnpm global shim for `lhremote`, Required work
+
+### Community 150 - "check-status.test / check-status"
+Cohesion: 0.33
+Nodes (5): Acceptance evidence, Current known state, Gates, LHR-012 — minis01: remove the `%LOCALAPPDATA%\lhremote` leftover, Required work
 
 ### Community 151 - "delete-collection.test / delete-collection"
-Cohesion: 0.50
-Nodes (3): handleDeleteCollection(), MOCK_DELETED, MOCK_NOT_FOUND
+Cohesion: 0.33
+Nodes (5): Acceptance evidence, Current known state, Gates, LHR-016 — Update the stale ROADMAP, Required work
 
 ### Community 152 - "list-reference-data.test / list-reference-data"
-Cohesion: 0.50
-Nodes (3): handleListReferenceData(), MOCK_ITEMS, VALID_DATA_TYPES
+Cohesion: 0.33
+Nodes (5): Acceptance evidence, Current known state, Gates, LHR-017 — Document which issue tracker the `#8xx`–`#9xx` numbers refer to, Required work
 
 ### Community 153 - "resolve-entity.test / resolve-entity"
-Cohesion: 0.50
-Nodes (3): handleResolveEntity(), MOCK_RESULT, VALID_ENTITY_TYPES
+Cohesion: 0.33
+Nodes (5): Acceptance evidence, Current known state, Gates, LHR-018 — Re-verify repo memory entries and make the freshness check blocking, Required work
 
 ### Community 154 - "CDP Connection Model & Port"
-Cohesion: 0.40
-Nodes (5): CDP Connection Model & Port Discovery, Each LH process binds TWO listening sockets, Explicit-port escape hatch, Regression signals (if the discovery bug ever returns), The correct way to identify a CDP port
-
-### Community 155 - "SKILL / LinkedIn Entity Resolution"
-Cohesion: 0.40
-Nodes (4): LinkedIn Boolean Expressions, Two URL Encoding Systems (Basic + Sales Navigator), LinkedIn Entity Resolution, LinkedIn Reference Data Constants
-
-### Community 156 - "Boolean Expressions Keywords Field /"
-Cohesion: 0.40
-Nodes (5): Boolean Expressions (Keywords Field), Builder Modes, Not Supported, Operators (MUST be UPPERCASE), Precedence (highest to lowest)
+Cohesion: 0.33
+Nodes (5): Acceptance evidence, Current known state, Gates, LHR-019 — Record the 2026-11-25 campaign commands in the CHANGELOG, Required work
 
 ### Community 157 - "package / scripts"
-Cohesion: 0.40
-Nodes (5): devDependencies, eslint, @types/node, typescript, vitest
+Cohesion: 0.53
+Nodes (3): handleAddPeopleToCollection(), parsePersonIds(), readPersonIdsFile()
 
 ### Community 158 - "build-bundle.mjs / dirname"
 Cohesion: 0.40
@@ -931,32 +946,108 @@ Cohesion: 0.40
 Nodes (4): ALLOWED_LICENSES, licenseMap, output, violations
 
 ### Community 160 - "mcp-claude.e2e.test / claudeAvailable"
-Cohesion: 0.40
-Nodes (3): claudeAvailable, ClaudeJsonResult, mcpServerPath
+Cohesion: 0.47
+Nodes (4): handleCheckReplies(), printReplies(), MOCK_CONVERSATIONS, MOCK_RESULT
+
+### Community 161 - "mention-autocomplete-spike.e2e.test / captureEditorState"
+Cohesion: 0.53
+Nodes (4): handleRemovePeopleFromCollection(), parsePersonIds(), readPersonIdsFile(), MOCK_RESULT
 
 ### Community 162 - "helpers / mcpSuccess"
-Cohesion: 0.50
-Nodes (3): registerCampaignStatus(), defaultResults, defaultStatusResult
+Cohesion: 0.47
+Nodes (4): handleScrapeMessagingHistory(), printStats(), MOCK_RESULT, MOCK_STATS
 
-### Community 164 - "describe-actions.test / describe-actions"
-Cohesion: 0.50
-Nodes (3): registerDescribeActions(), mockedGetActionTypeCatalog, mockedGetActionTypeInfo
+### Community 163 - "check-status / check-status.test"
+Cohesion: 0.47
+Nodes (4): handleVisitProfile(), printProfile(), MOCK_PROFILE, MOCK_RESULT
 
 ### Community 165 - "list-orphans.test / list-orphans"
-Cohesion: 0.50
-Nodes (3): registerListOrphans(), mockedScanOrphans, mockedScanRunningInstances
+Cohesion: 0.40
+Nodes (4): displaceAndAssertRestored(), guard(), Tier1CaptureDiagnosticsGuard, Tier1NetworkGuard
+
+### Community 166 - "list-workspaces / list-workspaces.test"
+Cohesion: 0.33
+Nodes (6): scripts, build, dev, lint, test, test:e2e
 
 ### Community 167 - "Release Pipeline / Dependabot Configuration"
 Cohesion: 0.50
 Nodes (4): Dependabot Configuration, Composite CI Setup Action, npm OIDC Trusted Publishing, Release Pipeline
 
-### Community 169 - "Rate Limiting / rate-limiting"
-Cohesion: 0.50
-Nodes (3): Example: rate-limited campaign, Rate Limiting, Recommended limits for VisitAndExtract
+### Community 168 - "launcher-cdp-gate / withLauncherCDPGate"
+Cohesion: 0.40
+Nodes (5): Acceptance evidence, Current known state, Gates, LHR-003 — Define how E2E tests are run on lhserver, Required work
 
-### Community 196 - "Windows Auto-Start & Boot Behavior"
+### Community 169 - "Rate Limiting / rate-limiting"
+Cohesion: 0.40
+Nodes (5): Acceptance evidence, Current known state, Gates, LHR-004 — lhserver: fix `git fetch` hanging over SSH, Required work
+
+### Community 170 - "campaign-add-action.test / campaign-add-action"
+Cohesion: 0.40
+Nodes (4): Acceptance evidence, Gaps found (2026-11-30), LHR-024 — Bring the repo into AI-workforce compliance (plan and record), Plan
+
+### Community 171 - "campaign-erase.test / campaign-erase"
+Cohesion: 0.40
+Nodes (5): Acceptance evidence, Current known state, Gates, LHR-NNN — <concise objective>, Required work
+
+### Community 172 - "campaign-remove-action.test / campaign-remove-action"
+Cohesion: 0.40
+Nodes (5): 8.1 Security (narrow track — the fixture is the whole surface), 8.2 Observability (FR-10), 8.3 Error handling across boundaries, 8.4 Performance, 8. Crosscutting Concepts
+
+### Community 173 - "campaign-reorder-actions.test / campaign-reorder-actions"
 Cohesion: 0.50
-Nodes (4): Auto-start chain (reference deployment), Timing reality (measured), What auto-starts, and what does not, Windows Auto-Start & Boot Behavior
+Nodes (3): handleCampaignDelete(), MOCK_HARD_RESULT, MOCK_RESULT
+
+### Community 174 - "campaign-stop.test / campaign-stop"
+Cohesion: 0.50
+Nodes (3): handleCampaignExport(), MOCK_JSON_RESULT, MOCK_YAML_RESULT
+
+### Community 175 - "campaign-update-action.test / campaign-update-action"
+Cohesion: 0.50
+Nodes (3): handleCampaignStatistics(), MOCK_ACTION, MOCK_RESULT
+
+### Community 176 - "collect-people.test / collect-people"
+Cohesion: 0.50
+Nodes (3): handleCampaignStatus(), MOCK_RESULTS, MOCK_STATUS_RESULT
+
+### Community 178 - "create-collection.test / create-collection"
+Cohesion: 0.50
+Nodes (3): handleDeleteCollection(), MOCK_DELETED, MOCK_NOT_FOUND
+
+### Community 179 - "describe-actions.test / describe-actions"
+Cohesion: 0.50
+Nodes (3): handleGetPostStats(), MOCK_RESULT, ADR-0008
+
+### Community 180 - "dismiss-errors.test / dismiss-errors"
+Cohesion: 0.60
+Nodes (3): handleListReferenceData(), MOCK_ITEMS, VALID_DATA_TYPES
+
+### Community 181 - "endorse-skills.test / endorse-skills"
+Cohesion: 0.60
+Nodes (3): handleResolveEntity(), MOCK_RESULT, VALID_ENTITY_TYPES
+
+### Community 182 - "enrich-profile.test / enrich-profile"
+Cohesion: 0.40
+Nodes (3): claudeAvailable, ClaudeJsonResult, mcpServerPath
+
+### Community 184 - "get-errors.test / get-errors"
+Cohesion: 0.50
+Nodes (3): registerCampaignReorderActions(), MOCK_ACTIONS, REORDER_RESULT
+
+### Community 185 - "get-post.test / get-post"
+Cohesion: 0.40
+Nodes (4): bootstrap, child, execFileAsync, server
+
+### Community 187 - "get-profile-activity.test / get-profile-activity"
+Cohesion: 0.50
+Nodes (4): Copyright and Attribution Policy, Insoftex (fork owner/publisher), Oleksii PELYKH (upstream copyright holder), alexey-pelykh/lhremote (upstream project)
+
+### Community 188 - "import-people-from-collection.test / import-people-from-collection"
+Cohesion: 0.50
+Nodes (4): 4.1 The finding that reframes the problem, 4.2 Approach selection, 4.3 Corroborated emptiness, 4. Solution Strategy
+
+### Community 189 - "like-person-posts.test / like-person-posts"
+Cohesion: 0.50
+Nodes (4): 5.1 New concepts, 5.2 Control flow, 5.3 Migration shape for the ten files, 5. Building Blocks
 
 ### Community 197 - "repository / directory"
 Cohesion: 0.50
@@ -966,41 +1057,73 @@ Nodes (4): repository, directory, type, url
 Cohesion: 0.50
 Nodes (3): db, __dirname, FIXTURE_PATH
 
-### Community 199 - "cli / program"
-Cohesion: 0.50
-Nodes (3): program, require, { version }
+### Community 200 - "server.test / connectPair"
+Cohesion: 0.18
+Nodes (11): lastResortMessage(), render(), runStdioBin(), { runStdioServer }, createServer(), { name, version }, require, connectPair() (+3 more)
 
 ### Community 201 - "campaign-create.test / JSONCONFIG"
+Cohesion: 0.05
+Nodes (41): textOf(), ADR-0011, cdpConnectionSchema, mcpCatchAll(), registerAddPeopleToCollection(), MOCK_RESULT, registerCampaignCreate(), JSON_CONFIG (+33 more)
+
+### Community 204 - "state-spike.e2e.test / findings"
 Cohesion: 0.50
-Nodes (3): JSON_CONFIG, MOCK_CAMPAIGN, PARSED_CONFIG
+Nodes (4): repository, directory, type, url
+
+### Community 214 - "list-collections.test / list-collections"
+Cohesion: 0.50
+Nodes (3): port, [portArg, corePath], svc
+
+### Community 215 - "remove-people-from-collection.test / remove-people-from-collection"
+Cohesion: 0.67
+Nodes (3): 7.1 Error taxonomy (FR-8), 7.2 Surface impact (CON-1), 7. Interface Contracts (API Design track)
+
+### Community 216 - "scrape-messaging-history.test / scrape-messaging-history"
+Cohesion: 0.67
+Nodes (3): 9. Architecture Decisions, ADR-009 — Error taxonomy extension (new, may be folded into ADR-011), ADR-011 — Surface-agnostic readiness/extraction binding (new)
 
 ### Community 217 - "Campaign Target Verification by LinkedIn"
 Cohesion: 0.67
 Nodes (3): Batch Import Strategy, Campaign Target Verification by LinkedIn URL, Read-Only DB Verification
+
+### Community 219 - "get-throttle-status / handleGetThrottleStatus"
+Cohesion: 0.67
+Nodes (3): files, dist, !dist/**/*.test.*
+
+### Community 222 - "campaign-create.test / MOCKCONFIG"
+Cohesion: 0.50
+Nodes (3): handleCampaignCreate(), MOCK_CONFIG, MOCK_RESULT
+
+### Community 223 - "campaign-get.test / MOCKACTIONS"
+Cohesion: 0.67
+Nodes (3): files, dist, !dist/**/*.test.*
+
+### Community 239 - "navigate-to-profile.test / makeClient"
+Cohesion: 0.10
+Nodes (11): CDPClient, ADR-0007, navigateAndWait(), ProbeResult, captureEditorState(), navigateAndWait(), probeMentionPopup(), typeChar() (+3 more)
 
 ## Ambiguous Edges - Review These
 - `Timeout Diagnostics Capture Mechanism` → `vitest.e2e.config.ts`  [AMBIGUOUS]
   CLAUDE.md · relation: references
 
 ## Knowledge Gaps
-- **1172 isolated node(s):** `MOCK_RESULT`, `MOCK_RESULT`, `MOCK_RESULT`, `MOCK_HARD_RESULT`, `MOCK_RESULT` (+1167 more)
+- **1413 isolated node(s):** `name`, `private`, `license`, `type`, `packageManager` (+1408 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **95 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **84 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **What is the exact relationship between `Timeout Diagnostics Capture Mechanism` and `vitest.e2e.config.ts`?**
   _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
-- **Why does `findApp()` connect `app-discovery / process-inspector` to `instance-context / withInstanceDatabase`, `app / AppService`, `errors / instance`, `LauncherService / .ensureConnected`, `listListeningTcpPorts / list-listening-ports`, `instance-lifecycle / instance-lifecycle.test`, `instance-context.test / instance-readiness`, `status / findApp`, `program / createProgram`, `instance-detection.regression.test / setupSixInstancesLauncherDown`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **Why does `ADR-009: Async Operation Model` connect `ADR-009: Async Operation Model /` to `009-async-operation-model / Async Operations Documentation`, `OperationRegistry / operation-registry`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **Why does `OperationRegistry` connect `OperationRegistry / operation-registry` to `ADR-009: Async Operation Model /`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
-- **What connects `MOCK_RESULT`, `MOCK_RESULT`, `MOCK_RESULT` to the rest of the system?**
-  _1176 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `scanRunningInstances()` connect `app-discovery / process-inspector` to `LauncherService / .ensureConnected`, `listListeningTcpPorts / list-listening-ports`, `instance-context.test / instance-readiness`, `Campaign List/Exclude & Errors`, `linkedin-reference / linkedin-url`, `client / discovery`, `instance-detection.regression.test / setupSixInstancesLauncherDown`?**
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
+- **Why does `CDPClient` connect `navigate-to-profile.test / makeClient` to `instance-context / withInstanceDatabase`, `helpers / mcpSuccess`, `errors / instance`, `dom-automation / comment-on-post`, `account-id-forwarding / describeAccountIdForwarding`, `OperationRegistry / operation-registry`, `ConnectionOptions / CollectionListRepository`, `app-discovery / process-inspector`, `InstanceService / monitor-collecting-saga`, `instance-context.test / instance-readiness`, `resolve-linkedin-entity / resolveLinkedInEntity`, `Campaign List/Exclude & Errors`, `discoverTargets / wait-for-logged-in-state`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Why does `AppService` connect `message / MessageRepository` to `Campaign List/Exclude & Errors`, `instance-context / withInstanceDatabase`, `linkedin-reference / linkedin-url`?**
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+- **Are the 45 inferred relationships involving `resolveAccount()` (e.g. with `mockResolveAccount()` and `setupMocks()`) actually correct?**
+  _`resolveAccount()` has 45 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `name`, `private`, `license` to the rest of the system?**
+  _1413 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `resolveAccount / account-resolution` be split into smaller, more focused modules?**
-  _Cohesion score 0.04707070707070707 - nodes in this community are weakly interconnected._
-- **Should `instance-context / withInstanceDatabase` be split into smaller, more focused modules?**
-  _Cohesion score 0.05420054200542006 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06356589147286822 - nodes in this community are weakly interconnected._
