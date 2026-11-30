@@ -22,8 +22,11 @@
   script re-launches itself in the console session through a one-shot scheduled task created with /IT /RU xuser
   ("run only when user is logged on"), waits, and prints that run's log. xuser must be logged on (RDP session).
 
-  Needs lhremote with the --cool-down 0 fix (the webhook blocks use cool-down 0 like the existing ones;
-  0.28.5 rejects 0 and would leave LinkedHelper's default 60000).
+  Needs lhremote 0.28.6 or later (--cool-down 0: the webhook blocks use cool-down 0 like the existing ones;
+  0.28.5 rejects 0).
+
+  blocks and verify default to EVERY was-running campaign; give -Targets for the reviewed list when that is wider
+  than the campaigns that should get blocks. Organization and archived campaigns are skipped.
 
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File lh-release-webhooks.ps1 -Phase blocks -DryRun -SnapshotFile snap.json -StateFile state.json
@@ -55,6 +58,8 @@ function Log($m) { $l = "$((Get-Date).ToUniversalTime().ToString('o')) $m"; Writ
 
 $session = [Diagnostics.Process]::GetCurrentProcess().SessionId
 $writes = -not $DryRun -and $Phase -in 'pause', 'blocks', 'resume'
+if ($writes -and $SnapshotFile) { throw "-SnapshotFile is for -DryRun and read phases only: write phases must read LinkedHelper" }
+if ($Targets -and $Phase -in 'snapshot', 'pause') { throw "-Targets does not apply to phase $Phase (it would act on every campaign)" }
 
 # ---- console-session re-launch -------------------------------------------------------------------------------
 if ($writes -and $session -eq 0 -and -not $InConsole) {
@@ -64,11 +69,14 @@ if ($writes -and $session -eq 0 -and -not $InConsole) {
   if ($Targets) { $argList += @('-Targets', ($Targets -join ',')) }
   if ($First) { $argList += '-First' }
   if ($Wake) { $argList += '-Wake' }
+  $argList += @('-EntryUrl', "`"$EntryUrl`"", '-ExitUrl', "`"$ExitUrl`"", '-EntryName', "`"$EntryName`"", '-ExitName', "`"$ExitName`"")
   $cmd = Join-Path (Split-Path $LogFile) "$task.cmd"
   [IO.File]::WriteAllText($cmd, "@echo off`r`npowershell $($argList -join ' ') > `"$child.out`" 2>&1`r`necho exit=%ERRORLEVEL% >> `"$child.out`"`r`n")
   Log "session 0: re-launching in the console session via scheduled task $task (/IT /RU xuser)"
   & schtasks /Create /TN $task /TR "`"$cmd`"" /SC ONCE /ST 23:59 /SD 12/31/2030 /RU xuser /IT /F | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw "could not create scheduled task $task; nothing was run" }
   & schtasks /Run /TN $task | Out-Null
+  if ($LASTEXITCODE -ne 0) { & schtasks /Delete /TN $task /F | Out-Null; throw "could not start scheduled task $task; nothing was run" }
   $deadline = (Get-Date).AddMinutes(30)
   while ((Get-Date) -lt $deadline) {
     Start-Sleep 5
@@ -82,6 +90,9 @@ if ($writes -and $session -eq 0 -and -not $InConsole) {
 }
 
 # ---- lhremote ------------------------------------------------------------------------------------------------
+# Windows PowerShell 5.1 splits a native argument at a space inside embedded quotes and mangles backslash-quote.
+# Same JSON value, written without either (compressed JSON has spaces only inside strings).
+function ConvertTo-ArgSafeJson([string]$json) { $json.Replace('\\', '\u005c').Replace('\"', '\u0022').Replace(' ', '\u0020') }
 $errFile = [IO.Path]::GetTempFileName()
 function LH([string[]]$a, [switch]$Write) {
   if ($Write -and $DryRun) { throw "internal: write call in dry-run: $($a -join ' ')" }
@@ -142,9 +153,17 @@ switch ($Phase) {
       Log "WOULD write $StateFile"
       break
     }
-    if ((Test-Path $StateFile) -and (Read-State).wasRunning.Count -gt 0) { throw "$StateFile already lists was-running campaigns; move it away before pausing again (it is the resume list)" }
-    [IO.File]::WriteAllText($StateFile, ($state | ConvertTo-Json -Depth 5), $utf8)
-    Log "state written: $StateFile"
+    $old = Read-State
+    if ($old -and @($old.wasRunning).Count -gt 0) {
+      # Re-run after a partial failure: finish pausing the recorded campaigns, never change the resume list.
+      $recorded = @($old.wasRunning | % { Key $_.account $_.id })
+      $new = @($running | % { Key $_.Account $_.C.id } | ? { $_ -notin $recorded })
+      if ($new.Count) { throw "$StateFile does not list active campaign(s) $($new -join ', '); it is the resume list: check it before pausing again" }
+      Log "state kept: $StateFile"
+    } else {
+      [IO.File]::WriteAllText($StateFile, ($state | ConvertTo-Json -Depth 5), $utf8)
+      Log "state written: $StateFile"
+    }
     foreach ($x in $running) {
       $r = LH @('campaign-pause', "$($x.C.id)", '--account-id', $x.Account) -Write
       Log "  paused $($x.Account):$($x.C.id) isPaused=$($r.isPaused) $($x.C.name)"
@@ -158,27 +177,32 @@ switch ($Phase) {
       if (-not $x) { Log "  SKIP ${k}: not found in account $a"; continue }
       $c = $x.C
       if ($c.isArchived) { Log "  SKIP ${k}: archived"; continue }
+      if ($c.targetKind -and $c.targetKind -ne 'people') { Log "  SKIP ${k}: not a people campaign ($($c.targetKind))"; continue }
       if (-not $c.isPaused) { if (-not $DryRun) { throw "campaign $k not paused ($($c.state)); run -Phase pause first" }; Log "  NOTE ${k}: not paused now ($($c.state)); the real run refuses until it is" }
       $t = Webhook-Template $c
       if (-not $t) { $t = $all | % { Webhook-Template $_.C } | ? { $_ } | Select -First 1; Log "  NOTE ${k}: no own webhook step; export settings copied from action $($t.from)" }
+      if (-not $t -or $null -eq $t.coolDown -or -not $t.exportSettings) { throw "campaign ${k}: no webhook step with cool-down and export settings to copy; nothing added to it" }
       $names = @($c.actions | % { $_.name })
       $hasEntry = $names -contains $EntryName; $hasExit = $names -contains $ExitName
       $before = ($c.actions | % { "$($_.id)" }) -join ','
       Log "  ${k} '$($c.name)' steps=$($names.Count) order=$before template=action $($t.from) coolDown=$($t.coolDown) maxResults=$($t.maxResults)"
-      $set = { param($u) [ordered]@{ url = $u; convertMultiLine = $t.convertMultiLine; exportAsFlatObject = $t.exportAsFlatObject; exportSettings = $t.exportSettings } | ConvertTo-Json -Depth 10 -Compress }
+      $set = { param($u) [ordered]@{ url = $u; convertMultiLine = $t.convertMultiLine; exportAsFlatObject = $t.exportAsFlatObject; exportSettings = $t.exportSettings } | ConvertTo-Json -Depth 10 -Compress | % { ConvertTo-ArgSafeJson $_ } }
       $common = @('--action-type', 'SendPersonToWebhook', '--cool-down', "$($t.coolDown)", '--max-results', "$($t.maxResults)", '--account-id', $a)
       if ($hasExit) { Log "    exit block already present: skip" }
       elseif ($DryRun) { Log "    WOULD add '$ExitName' -> $ExitUrl as last step (after $(@($c.actions)[-1].id))" }
       else { $r = LH (@('campaign-add-action', $id, '--name', $ExitName, '--action-settings', (& $set $ExitUrl)) + $common) -Write; Log "    added exit action" }
       if ($hasEntry) { Log "    entry block already present: skip" }
       elseif ($DryRun) { Log "    WOULD add '$EntryName' -> $EntryUrl and move it to position 1 (before $(@($c.actions)[0].id))" }
-      else {
-        LH (@('campaign-add-action', $id, '--name', $EntryName, '--action-settings', (& $set $EntryUrl)) + $common) -Write | Out-Null
-        $g = LH @('campaign-get', $id, '--account-id', $a)
-        $entry = @($g.actions | ? { $_.name -eq $EntryName })[0].id
-        $order = (@($entry) + @($g.actions | ? { $_.id -ne $entry } | % { $_.id })) -join ','
-        LH @('campaign-reorder-actions', $id, '--action-ids', $order, '--account-id', $a) -Write | Out-Null
-        Log "    added entry action $entry, order now $order"
+      else { LH (@('campaign-add-action', $id, '--name', $EntryName, '--action-settings', (& $set $EntryUrl)) + $common) -Write | Out-Null; Log "    added entry action" }
+      if (-not $DryRun) {
+        $acts = @((LH @('campaign-get', $id, '--account-id', $a)).actions)
+        $entry = @($acts | ? { $_.name -eq $EntryName })[0].id
+        $exit = @($acts | ? { $_.name -eq $ExitName })[0].id
+        $order = (@($entry) + @($acts | ? { $_.id -ne $entry -and $_.id -ne $exit } | % { $_.id }) + @($exit)) -join ','
+        if ($order -ne (@($acts | % { $_.id }) -join ',')) {
+          LH @('campaign-reorder-actions', $id, '--action-ids', $order, '--account-id', $a) -Write | Out-Null
+          Log "    order now $order"
+        }
       }
     }
   }
@@ -190,6 +214,7 @@ switch ($Phase) {
       $a, $id = $k -split ':'
       $c = ($all | ? { $_.Account -eq $a -and "$($_.C.id)" -eq $id } | Select -First 1).C
       if (-not $c) { Log "  MISSING $k"; $bad++; continue }
+      if ($c.isArchived -or ($c.targetKind -and $c.targetKind -ne 'people')) { Log "  SKIP ${k}: archived or not a people campaign (no blocks)"; continue }
       $acts = @($c.actions)
       $ok = $acts.Count -ge 3 -and $acts[0].name -eq $EntryName -and $acts[0].config.actionSettings.url -eq $EntryUrl -and $acts[-1].name -eq $ExitName -and $acts[-1].config.actionSettings.url -eq $ExitUrl
       $mid = ($acts | Select -Skip 1 | Select -SkipLast 1 | % { $_.id }) -join ','
@@ -208,6 +233,7 @@ switch ($Phase) {
     foreach ($w in $list) {
       $cur = ($all | ? { $_.Account -eq "$($w.account)" -and $_.C.id -eq $w.id } | Select -First 1).C
       $verb = if ($Wake) { 'campaign-resume --wake' } else { 'campaign-unpause' }
+      if (-not $cur -or $cur.isArchived) { Log "  SKIP $($w.account):$($w.id): missing or archived since pause"; continue }
       if ($DryRun) { Log "  WOULD $verb $($w.account):$($w.id) (now $($cur.state)) $($w.name)"; continue }
       $args2 = if ($Wake) { @('campaign-resume', "$($w.id)", '--wake', '--account-id', "$($w.account)") } else { @('campaign-unpause', "$($w.id)", '--account-id', "$($w.account)") }
       $r = LH $args2 -Write

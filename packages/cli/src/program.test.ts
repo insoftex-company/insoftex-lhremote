@@ -295,6 +295,54 @@ describe("createProgram", () => {
     });
   });
 
+  describe.each([
+    ["campaign-add-action", ["1", "--name", "test", "--action-type", "VisitAndExtract"]],
+    ["campaign-update-action", ["1", "2"]],
+  ])("%s --cool-down", (command, args) => {
+    function setup() {
+      const program = createProgram();
+      const action = vi.fn();
+      const sub = program.commands.find((c) => c.name() === command);
+      sub?.action(action).exitOverride().configureOutput({ writeErr: () => {} });
+      const parse = (value: string) =>
+        program.parseAsync(["node", "lhremote", command, ...args, "--cool-down", value]);
+      return { action, parse, sub };
+    }
+
+    it.each([
+      ["0", 0],
+      ["60000", 60000],
+    ])("accepts %s", async (value, expected) => {
+      const { action, parse, sub } = setup();
+      await parse(value);
+      expect(action).toHaveBeenCalledOnce();
+      expect(sub?.opts()).toMatchObject({ coolDown: expected });
+    });
+
+    it.each(["-1", "3.7", "abc", "", "  "])("rejects %j", async (value) => {
+      const { action, parse } = setup();
+      await expect(parse(value)).rejects.toThrow(/non-negative integer/);
+      expect(action).not.toHaveBeenCalled();
+    });
+  });
+
+  describe.each([
+    ["campaign-add-action", ["1", "--name", "test", "--action-type", "VisitAndExtract"]],
+    ["campaign-update-action", ["1", "2"]],
+  ])("%s --max-results", (command, args) => {
+    it.each(["-1", "1", "20"])("accepts %s", async (value) => {
+      const program = createProgram();
+      const action = vi.fn();
+      const sub = program.commands.find((c) => c.name() === command);
+      sub?.action(action);
+
+      await program.parseAsync(["node", "lhremote", command, ...args, "--max-results", value]);
+
+      expect(action).toHaveBeenCalledOnce();
+      expect(sub?.opts()).toMatchObject({ maxResults: Number(value) });
+    });
+  });
+
   describe("campaign-list", () => {
     it("accepts --account-id option", () => {
       const program = createProgram();

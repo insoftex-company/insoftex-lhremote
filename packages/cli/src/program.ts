@@ -124,7 +124,8 @@ function parseMaxResults(value: string): number {
 /** Parse a string as a non-negative integer, throwing on invalid input. */
 function parseNonNegativeInt(value: string): number {
   const n = Number(value);
-  if (!Number.isInteger(n) || n < 0) {
+  // Number("") is 0: a blank value must not pass as zero.
+  if (value.trim() === "" || !Number.isInteger(n) || n < 0) {
     throw new InvalidArgumentError(`Expected a non-negative integer, got "${value}".`);
   }
   return n;

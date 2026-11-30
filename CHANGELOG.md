@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.28.6] — 2026-11-30
+
+### `--cool-down 0` accepted
+
+- `campaign-add-action` and `campaign-update-action` accept `--cool-down 0` (the CLI required a positive value; the MCP tools already accepted 0). Negative, fractional, non-numeric and blank values are rejected; `--offset` now rejects a blank value too.
+- New `scripts/deploy/lh-release-webhooks.ps1`: one-off segments-release steps (snapshot, pause, webhook blocks, verify, resume) with `-DryRun`.
+- Synchronized all workspace package, MCP registry and Claude plugin metadata to 0.28.6.
+
 ## [0.28.5] — 2026-11-16
 
 ### Port-owner lookup works on macOS 27
