@@ -18,19 +18,11 @@ jobs:
   ci:
     name: Build, Lint & Test (${{ matrix.os }})
     timeout-minutes: 15
-    # Hosted macOS runners are capacity-constrained; a macOS failure must not
-    # fail the run or block `package` / `publish-github-pages`.
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    # Per-OS success flags: `needs.ci.result` aggregates the matrix, so it cannot
-    # tell a macOS runner that was never acquired from a real failure.
-    outputs:
-      linux: ${{ steps.passed.outputs.Linux }}
-      windows: ${{ steps.passed.outputs.Windows }}
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/setup
@@ -122,12 +114,6 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
 
-      # Must stay the last step.
-      - name: Record success
-        id: passed
-        shell: bash
-        run: echo "${{ runner.os }}=true" >> "$GITHUB_OUTPUT"
-
   memory-freshness:
     name: Memory Freshness
     timeout-minutes: 5
@@ -165,7 +151,6 @@ jobs:
 
     needs:
       - ci
-    if: ${{ always() && needs.ci.outputs.linux == 'true' && needs.ci.outputs.windows == 'true' }}
 
     steps:
       - uses: actions/checkout@v6
@@ -201,7 +186,7 @@ jobs:
 
   publish-github-pages:
     timeout-minutes: 10
-    if: ${{ always() && needs.package.result == 'success' && github.event_name == 'push' && github.ref_name == 'main' }}
+    if: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
 
     runs-on: ubuntu-latest
 

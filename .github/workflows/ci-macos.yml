@@ -1,0 +1,31 @@
+name: CI (macOS)
+
+# Separate from ci.yml: hosted macOS runners are capacity-constrained, and a job
+# that never gets one fails its whole workflow run.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  ci:
+    name: Build, Lint & Test (macos-latest)
+    timeout-minutes: 30
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+      - run: pnpm lint
+      - run: pnpm license-check
+      - run: pnpm exec turbo run test
