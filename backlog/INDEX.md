@@ -30,6 +30,7 @@ MCP = the agent tool server; ADR = architecture decision record. A backlog item 
 | [LHR-022](LHR-022.md) | P3 | proposed | implementer | Work through the remaining ADR-011 follow-ups | none |
 | [LHR-023](LHR-023.md) | P3 | proposed | Mike | Decide whether Codex sandbox users may keep reading `~\.secrets` | none |
 | [LHR-024](LHR-024.md) | P1 | review | Coordinator (lhremote) | Bring the repo into AI-workforce compliance (plan and record) | none |
+| [LHR-025](LHR-025.md) | P1 | proposed | implementer | Fix `campaign-add-action` so it cannot break a campaign | none |
 
 Policy: [README.md](README.md) · Template: [TEMPLATE.md](TEMPLATE.md)
 

@@ -19,6 +19,7 @@ The full log and the CRM-side design rules are in `insoftex-espocrm-extension`:
 
 | Gap | Consequence | Status |
 | --- | --- | --- |
+| `campaign-add-action` and `campaign-clone-action` insert steps by SQL, without working hours. | LinkedHelper can no longer load the campaign's steps. **Don't use them on real campaigns.** See [Adding campaign steps](adding-campaign-steps.md). | Open: [LHR-025](../backlog/LHR-025.md). Observed 2026-12-01. |
 | `campaign-remove-people` (`CampaignService.removePeople`) always removes from the campaign's **first action** (`actions[0]`). | A person who has moved past the first action keeps running: their remaining webhooks still fire. **Don't use this command to stop a person mid-sequence.** | Observed. **Use `campaign-stop-people` (0.28.2)** instead: action-level exclude on every action after the person's current one, plus removal from the current action (tests C2, D2, C3a, C3b, C4). Verified at runtime on 2026-11-16: the stopped person fired nothing more. |
 | `listPeople` / `listOrganizations` aggregated with `MAX(state)`. | Removed people still showed as `queued`. | Fixed in **0.28.1**. Each (person, action) now uses its latest row, and tombstones are excluded. The organization side is assumed to work the same way, not observed. |
 | `campaign-start` with `personIds` runs `resetForRerun`: it sets the person to `state = 1` at **every** action, deletes their `action_results` and resets their campaign history. It also starts LH's **global** runner, which runs every active campaign of the account. | Undoes stops. Makes a person who partly ran replay all their remaining steps at once, and erases their results. Starting one test campaign also wakes any other active campaign. | Open: document prominently in the tool description; consider refusing `personIds` that have removal rows unless forced. |
@@ -29,6 +30,11 @@ The full log and the CRM-side design rules are in `insoftex-espocrm-extension`:
 | The campaign linter reports `SendPersonToWebhook` as "unknown action type". | False warning. The action works (802 production webhooks in one campaign). | Open |
 | The test fixture's `action_result_flags` (`packages/core/src/db/testing/create-fixture.ts`) has `flag_name` and `flag_value`, which the real `lh.db` doesn't. Real columns (Windows machine, 2026-11-17): `id, action_result_id, is_exception, who_to_blame, is_retryable, code, recipient_replied, sender_messaged`. Real `action_results` also has `action_iteration_id, data, deduplication_id, original_id, target_platform, invited_platform, messaged_platform, li_account_id`, which the fixture lacks. | Tests pass against a schema LH doesn't have; code that reads `flag_name` fails in production (it did, in a diagnostic probe). `campaign-statistics` is unaffected: it reads only `code`, `is_exception`, `who_to_blame`. | Open: align the fixture with the real schema; consider exposing `is_retryable` in `campaign-statistics`. |
 | `list-accounts` mapped no archived flag from LH's account list. | LH can't delete an account, only archive it, and archived accounts stay in the list. Scripts that walk every account (Insoftex FEED loader, campaign status sync) kept processing archived account 384717. | Fixed in **0.28.4**: `archived` comes from LH's `hidden` flag (the only field that marked the archived account, 2026-11-16), and archived accounts are left out unless `includeArchived`. Account auto-resolution no longer counts them. Verified on the Insoftex machine after deploy (2026-11-16). |
+
+## Adding steps to a campaign
+
+How to add a step to an existing campaign safely, repair a broken one and remove a step:
+[Adding campaign steps](adding-campaign-steps.md).
 
 ## How LH runs campaigns
 

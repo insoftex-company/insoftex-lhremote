@@ -43,7 +43,7 @@ lhremote campaign-status <campaignId>              # monitor progress
 
 > **Pacing**: LinkedIn monitors automated activity. See the [Rate Limiting guide](docs/rate-limiting.md) for recommended settings.
 
-Agent workflow guidance lives in the [MCP Agent Capabilities guide](docs/mcp-agent-capabilities.md). Verified LinkedHelper runtime behaviour (removal, re-import, state semantics, webhook payload) and the known lhremote gaps are in [LinkedHelper runtime behaviour](docs/linkedhelper-runtime.md). Developer notes and implementation requirements live in the [Development Specification](docs/development-specification.md).
+Agent workflow guidance lives in the [MCP Agent Capabilities guide](docs/mcp-agent-capabilities.md). Verified LinkedHelper runtime behaviour (removal, re-import, state semantics, webhook payload) and the known lhremote gaps are in [LinkedHelper runtime behaviour](docs/linkedhelper-runtime.md). Before you add a step to an existing campaign, read [Adding campaign steps](docs/adding-campaign-steps.md). Developer notes and implementation requirements live in the [Development Specification](docs/development-specification.md).
 
 ## Prerequisites
 
@@ -496,6 +496,8 @@ Reset specified people for re-run in a campaign.
 #### `campaign-add-action`
 
 Add a new action to a campaign's action chain. Use `describe-actions` to explore available action types.
+
+> **Warning:** this command (and `campaign-clone-action`) can break an existing campaign. Do not use it on real campaigns. See [Adding campaign steps](docs/adding-campaign-steps.md).
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
