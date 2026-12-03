@@ -43,3 +43,29 @@ Facts as of 2026-11-30, from the workforce host profiles ([lhserver](https://git
 - Live tests use **test campaigns 158–161 only, with their account** (329925; campaign ids repeat across sender accounts), and Mike's go.
 - Diagnostics bundles (page dumps and screenshots written on failures) and LinkedHelper database copies hold personal data: never upload or commit them.
 - Never put secrets in files, docs, memory or logs.
+
+## Worktrees (Mike, 2026-12-03)
+Use this project's existing Orca worktrees first (normally the main checkout on `main`). A new worktree is allowed only with a
+reason written in the plan or worker spec: the existing ones cannot do the task, are on other branches, or another agent is using them.
+
+## Who handles what (Mike's project map, 2026-12-03)
+When a task touches another area, ask that project's Coordinator or Curator (or the Orca Coordinator bot) instead of working in its repo.
+
+| Area | Project | Covers |
+| --- | --- | --- |
+| Knowledge and configuration | `insoftex-ai-workforce` | corporate knowledge base for AI automation, agent roles and apps; Orca configuration and integration; kept by the Knowledge Curator bot |
+| | Knowledge Base (Obsidian, `~/Documents/KnowledgeBase`) | Mike's personal research and ideas |
+| Marketing group (Curator agents on Codex; content and data, not code) | `insoftex-marketing` (`~/Documents/WORKSPACES/insoftex-marketing`) | content: Notion campaign descriptions, LinkedIn messages, emails, collaterals |
+| | `insoftex-espocrm` (`~/Documents/WORKSPACES/insoftex-espocrm`) | EspoCRM data: analysis, insights, updates |
+| | `insoftex-linkedhelper` (`~/Documents/WORKSPACES/insoftex-linkedhelper`) | LinkedHelper campaigns (lhserver, later perhaps minis01); LinkedHelper ↔ EspoCRM data sync |
+| Coding, configuration, deployment (Coordinator chats) | `insoftex-espocrm-extension` | custom EspoCRM extensions |
+| | `insoftex-crm-chrome-extention` | Chrome extension extending the CRM |
+| | **`insoftex-lhremote` (this repo)** | the `lhremote` tool for agents working with LinkedHelper (data extraction, sync), LinkedHelper ↔ EspoCRM sync scripts |
+| | `insoftex-kimai` | Kimai extension for time.insoftex.com |
+| | `insoftex-admin-tools` | AI skills and plugins (incl. the Company Classification Framework); the single store for skills |
+| | `insoftex-docker` | VPS and server configuration (backup and Docker scripts) |
+| | `insoftex-n8n-workflows` | n8n workflow backups and workflow-logic knowledge |
+| | `insoftex-website` | Astro site insoftex.com (not in Mike's map of 2026-12-03) |
+
+Example: campaign content in LinkedHelper (message texts, which campaigns exist) goes to `insoftex-linkedhelper`; changes to the
+`lhremote` tool or the sync scripts stay here.
