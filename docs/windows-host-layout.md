@@ -42,6 +42,19 @@ On lhserver Node is `C:/nvm4w/nodejs/node.exe`. Reconnect clients after a deploy
 | lhserver | Task `LinkedHelper nightly backup - Austin 11PM` | `~\backups\cmd_backup.ps1` |
 | minis01 | Task `LinkedHelper backup freshness check` | `~\backups\cmd_check_backup.ps1` |
 | minis01 | Task `Weekly maintenance reboot` (`insoftex-admin-tools`) | `~\scripts\Invoke-WeeklyReboot.ps1` |
+| lhserver | Task `Insoftex Health Report` (`insoftex-docker`), as SYSTEM, daily 04:30 UTC, 5 min after boot and after a missed run | `C:\Program Files\Insoftex Health\insoftex-health-report.ps1` |
+| lhserver | Task `LinkedHelper daily sync 0.4.5` (`insoftex-espocrm-extension`), **Disabled** on purpose | the 0.4.9 daily script, despite the task name |
+
+Notes (2026-12-03; task states from the insoftex-docker Coordinator's read-only inventory of lhserver, not re-read here):
+- **Insoftex Health Report** is intended (Mike). It is the one exception to the `~\scripts` rule above: it lives in
+  `C:\Program Files\Insoftex Health\` so that only Administrators and SYSTEM can read its key or change the script SYSTEM runs.
+  It posts disk, memory, uptime and CPU figures (no LinkedHelper data) to the n8n health check. Contract, install and
+  removal: `insoftex-docker` `vps/others/health-reporter/README.md`. The README covers minis01 too; whether it is installed
+  there was not checked.
+- **LinkedHelper daily sync** (the LinkedHelper ↔ EspoCRM daily script) is paused on purpose (Mike): campaign runs are Off,
+  and the task stays Disabled until runs go On in the order of `insoftex-espocrm-extension`
+  `docs/features/MARKETING_CAMPAIGNS_OPERATIONS.md` § 4.3. Its name still says 0.4.5 while the action runs 0.4.9; the
+  task name, the version and the stale guide sections are tracked there as ESPO-095.
 
 ## Owners
 
@@ -50,6 +63,7 @@ On lhserver Node is `C:/nvm4w/nodejs/node.exe`. Reconnect clients after a deploy
 | lhremote wrappers, LinkedHelper launchers, `~\backups` commands | this one |
 | Firewall, RDP and weekly-reboot scripts | `insoftex-admin-tools` (`scripts/windows/`) |
 | EspoCRM synchronisation and LinkedHelper daily scripts | `insoftex-espocrm-extension` (`scripts/nodejs/`) |
+| Server health reporter (`C:\Program Files\Insoftex Health\`) | `insoftex-docker` (`vps/others/health-reporter/`) |
 
 ## Access to private data
 
